@@ -7,6 +7,7 @@ import { daftarKamar } from "../src/data/kamar.ts";
 import { kamarSaya, setujuiKontrak } from "../src/data/penghuni.ts";
 import { buatPesanan, daftarPesanan, gantiPin, terimaPesanan, tolakPesanan } from "../src/data/pesanan.ts";
 import { cariPengguna } from "../src/data/akun.ts";
+import { buatKeluhan, daftarKeluhan, keluhanSaya, ubahKeluhan } from "../src/data/keluhan.ts";
 import { bayarTagihan, catatMeteran, perbaruiTagihan, tagihanSaya } from "../src/data/tagihan.ts";
 import * as skema from "../src/db/skema.ts";
 import { MIGRASI } from "../src/db/buka.ts";
@@ -59,6 +60,14 @@ describe("database saat tayang", () => {
     expect(tagihan[0]).toMatchObject({ total: 400_000, status: "belum" });
     expect(tagihan[0]!.pengingat).toContain("Sinta");
     expect(await bayarTagihan(neon.db, id, tagihan[0]!.id, "dompet")).toBe(true);
+  });
+
+  it("melapor dan menindak kerusakan", async () => {
+    const { id } = (await cariPengguna(neon.db, "kamar03"))!;
+    expect(await buatKeluhan(neon.db, id, { jenis: "ac", keterangan: "Tidak dingin." })).toBe("dibuat");
+    const [laporan] = await daftarKeluhan(neon.db);
+    expect(await ubahKeluhan(neon.db, laporan!.id, { status: "dikerjakan", teknisi: "Pak Harun" })).toBe(true);
+    expect(await keluhanSaya(neon.db, id)).toMatchObject([{ jenis: "ac", status: "dikerjakan" }]);
   });
 
   // Indeks unik adalah penjaga terakhir, jadi kodenya harus terbaca juga lewat driver ini.

@@ -78,6 +78,7 @@ Kontrak ini persetujuan di layar, bukan tanda tangan elektronik yang mengikat hu
 ### 4.6 Lapor kerusakan
 - Penghuni memilih jenis (listrik, air, AC, perabot, lainnya) dan menulis keterangan singkat.
 - Pemilik mengisi nama teknisi dan mengubah status: **Baru**, **Dikerjakan**, **Selesai**.
+- Status hanya bisa maju. Keterangan paling panjang 200 huruf, dan satu penghuni paling banyak punya lima laporan yang belum selesai.
 
 ### 4.7 Pantauan pemilik
 - Denah dengan status kamar dan tagihan.

@@ -1,6 +1,6 @@
 # Tasks: Sewa Kos
 
-**Sekarang: tahap 1 sampai 7 selesai. Berikutnya tahap 8 (keluhan).**
+**Sekarang: tahap 1 sampai 8 selesai. Berikutnya tahap 9 (pantauan pemilik).**
 
 Tugas dicentang hanya bila sudah terbukti. Tiap tahap ditutup dengan penjelasan singkat apa yang dibuat dan kenapa.
 
@@ -42,8 +42,8 @@ Tugas dicentang hanya bila sudah terbukti. Tiap tahap ditutup dengan penjelasan 
 - [x] Bayar (simulasi), kuitansi, dan cap "Lunas"
 
 ## Tahap 8. Keluhan
-- [ ] Penghuni melapor, pemilik mengubah status
-- [ ] Penghuni hanya melihat keluhannya sendiri (diuji)
+- [x] Penghuni melapor, pemilik mengubah status
+- [x] Penghuni hanya melihat keluhannya sendiri (diuji)
 
 ## Tahap 9. Pantauan pemilik
 - [ ] Denah status tagihan, daftar perlu ditindak, pemasukan, kamar terisi

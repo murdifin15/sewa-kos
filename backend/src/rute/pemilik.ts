@@ -3,6 +3,7 @@ import { Router, type Request } from "express";
 import { z } from "zod";
 import { hariIniJakarta } from "../aturan/tanggal.ts";
 import { daftarKamar } from "../data/kamar.ts";
+import { daftarKeluhan, ubahKeluhan } from "../data/keluhan.ts";
 import { daftarPesanan, gantiPin, terimaPesanan, tolakPesanan } from "../data/pesanan.ts";
 import { catatMeteran, perbaruiTagihan, tagihanPemilik, type HasilMeteran } from "../data/tagihan.ts";
 import type { Db } from "../db/jenis.ts";
@@ -21,6 +22,11 @@ const GAGAL_METERAN: Record<Exclude<HasilMeteran, "dicatat">, [number, string]> 
   "lebih-kecil": [400, "Angkanya lebih kecil dari meteran sebelumnya."],
   "terlalu-besar": [400, "Selisihnya terlalu besar. Periksa lagi angkanya."],
 };
+
+const tindakanKeluhan = z.discriminatedUnion("status", [
+  z.object({ status: z.literal("dikerjakan"), teknisi: z.string().trim().min(1).max(40) }),
+  z.object({ status: z.literal("selesai") }),
+]);
 
 export function rutePemilik(db: Db) {
   const rute = Router();
@@ -71,6 +77,21 @@ export function rutePemilik(db: Db) {
     const hasil = await catatMeteran(db, isi.data, hariIniJakarta());
     if (hasil === "dicatat") res.status(204).end();
     else res.status(GAGAL_METERAN[hasil][0]).json({ pesan: GAGAL_METERAN[hasil][1] });
+  });
+
+  rute.get("/keluhan", async (_req, res) => {
+    res.json(await daftarKeluhan(db));
+  });
+
+  rute.post("/keluhan/:id", async (req, res) => {
+    const isi = tindakanKeluhan.safeParse(req.body);
+    if (!isi.success) {
+      res.status(400).json({ pesan: "Isi nama teknisi, paling panjang 40 huruf." });
+      return;
+    }
+    const id = z.coerce.number().int().positive().safeParse(req.params.id).data ?? 0;
+    if (await ubahKeluhan(db, id, isi.data)) res.status(204).end();
+    else res.status(409).json({ pesan: "Laporan ini sudah berubah. Muat ulang halaman." });
   });
 
   return rute;

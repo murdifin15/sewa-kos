@@ -38,6 +38,15 @@ export type Tagihan = {
   pengingat: string | null;
 };
 
+export type Keluhan = {
+  id: number;
+  jenis: "listrik" | "air" | "ac" | "perabot" | "lainnya";
+  keterangan: string;
+  status: "baru" | "dikerjakan" | "selesai";
+  teknisi: string | null;
+  dibuatPada: string;
+};
+
 export type Muatan<T> =
   | { keadaan: "memuat" }
   | { keadaan: "gagal"; ulangi: () => void }

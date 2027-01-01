@@ -1,0 +1,97 @@
+.daftar {
+  width: 100%;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.baris {
+  padding: 16px 0;
+  border-bottom: 2px solid var(--garis);
+}
+
+.judul {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+}
+
+/* Status ditulis dengan kata, warnanya hanya membantu. */
+.baru,
+.dikerjakan,
+.selesai {
+  font-weight: 700;
+}
+
+.baru {
+  color: var(--bata);
+}
+
+.selesai {
+  color: var(--tegel);
+}
+
+.isi {
+  margin-top: 6px;
+  overflow-wrap: anywhere;
+}
+
+.rinci,
+.kosong {
+  color: var(--semen);
+}
+
+.rinci {
+  font-size: 0.875rem;
+}
+
+.kosong {
+  margin-top: 12px;
+}
+
+.berhasil {
+  margin: 8px 0;
+  font-weight: 700;
+  color: var(--tegel);
+}
+
+.isian {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+}
+
+.isian select,
+.isian textarea,
+.tindak input {
+  font: inherit;
+  color: var(--tinta);
+  background: var(--putih);
+  border: 2px solid var(--semen);
+  border-radius: 8px;
+}
+
+.isian select,
+.tindak input {
+  min-height: 48px;
+  padding: 0 12px;
+}
+
+.isian textarea {
+  padding: 10px 12px;
+  resize: vertical;
+}
+
+.tindak {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.tindak input {
+  width: 180px;
+}

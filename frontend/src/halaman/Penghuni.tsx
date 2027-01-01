@@ -2,6 +2,7 @@ import { useState } from "react";
 import { kirim, useData, type Kos } from "../data.ts";
 import { rupiah, tanggal } from "../format.ts";
 import { Halaman } from "../komponen/Halaman.tsx";
+import { KeluhanSaya } from "../komponen/KeluhanSaya.tsx";
 import { Pelat } from "../komponen/Pelat.tsx";
 import { TagihanSaya } from "../komponen/TagihanSaya.tsx";
 import { Wajib } from "../komponen/Wajib.tsx";
@@ -50,6 +51,7 @@ function Isi() {
       {kamar ? (
         <>
           <TagihanSaya />
+          <KeluhanSaya />
           <section className={gaya.bagian} aria-labelledby="judul-kamar">
             <h2 id="judul-kamar">Kamar saya</h2>
             <div className={`${gaya.lembar} ${gaya.penuh}`}>
@@ -71,7 +73,6 @@ function Isi() {
       ) : (
         <p className={gaya.bagian}>Kamu belum menempati kamar.</p>
       )}
-      <p className={gaya.nanti}>Lapor kerusakan belum dibuat. Itu tahap berikutnya.</p>
     </>
   );
 }
