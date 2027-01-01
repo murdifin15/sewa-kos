@@ -1,6 +1,6 @@
 # Tasks: Sewa Kos
 
-**Sekarang: tahap 1 sampai 11 selesai. Sedang tahap 13 (tampilan berfoto).**
+**Sekarang: tahap 1 sampai 11 selesai. Tahap 13 (tampilan berfoto) selesai dan tayang.**
 
 Tugas dicentang hanya bila sudah terbukti. Tiap tahap ditutup dengan penjelasan singkat apa yang dibuat dan kenapa.
 
@@ -72,5 +72,5 @@ Menggantikan tampilan tahap 12 yang belum ditayangkan.
 - [x] Rincian kamar: foto dan denah lantainya
 - [x] Halaman lain memakai warna dan tombol yang sama
 - [x] Diperiksa di ukuran laptop dan HP
-- [ ] Ditayangkan setelah kamu setuju
+- [x] Ditayangkan setelah kamu setuju
 
