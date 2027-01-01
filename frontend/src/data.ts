@@ -51,3 +51,19 @@ export function useData<T>(alamat: string): Muatan<T> {
   if ("gagal" in hasil) return { keadaan: "gagal", ulangi };
   return { keadaan: "siap", data: hasil.data };
 }
+
+/** Mengirim isian ke backend. Pesan gagalnya sudah siap ditampilkan. */
+export async function kirim<T>(alamat: string, isi?: unknown): Promise<{ ok: true; data: T } | { ok: false; pesan: string }> {
+  try {
+    const res = await fetch(alamat, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: isi === undefined ? undefined : JSON.stringify(isi),
+    });
+    const data = res.status === 204 ? null : await res.json();
+    if (res.ok) return { ok: true, data: data as T };
+    return { ok: false, pesan: (data as { pesan: string }).pesan };
+  } catch {
+    return { ok: false, pesan: "Tidak tersambung. Periksa koneksi, lalu coba lagi." };
+  }
+}

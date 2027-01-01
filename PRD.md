@@ -1,6 +1,6 @@
 # PRD: Sewa Kos
 
-Status: menunggu persetujuan. Belum ada kode.
+Status: disetujui, sedang dibangun. Kemajuannya di `Tasks.md`.
 
 ## 1. Ringkasan
 
@@ -92,7 +92,7 @@ Kontrak ini persetujuan di layar, bukan tanda tangan elektronik yang mengikat hu
 
 ## 6. Data
 
-`tipe_kamar`, `kamar`, `pengguna`, `sesi`, `pesanan`, `hunian` (kontrak), `meteran`, `tagihan`, `pengingat`, `keluhan`.
+`tipe_kamar`, `kamar`, `pengguna`, `sesi`, `percobaan_masuk`, `pesanan`, `hunian` (kontrak), `meteran`, `tagihan`, `pengingat`, `keluhan`.
 
 Uang disimpan sebagai bilangan bulat rupiah. Tanggal dihitung menurut waktu Jakarta.
 
@@ -144,7 +144,8 @@ Sewa kos/
       aturan/       tagihan, status kamar, pengingat (tanpa database, bisa diuji)
       db/           skema, migrasi, data contoh
       data/         pertanyaan ke database
-      app.ts        alamat API (dipecah per peran saat bertambah)
+      rute/         alamat API per peran, dan pemeriksaan sesi
+      app.ts        menyatukan semuanya
     test/
   frontend/
     src/

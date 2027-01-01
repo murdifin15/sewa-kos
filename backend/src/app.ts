@@ -3,16 +3,22 @@ import { z } from "zod";
 import { daftarKamar } from "./data/kamar.ts";
 import type { Db } from "./db/jenis.ts";
 import { INFO_KOS } from "./info-kos.ts";
+import { ruteAkun } from "./rute/akun.ts";
+import { rutePemilik } from "./rute/pemilik.ts";
+import { rutePenghuni } from "./rute/penghuni.ts";
 
 const nomorKamar = z.string().regex(/^\d{2}$/);
 
 export function buatApp(db: Db) {
   const app = express();
   app.disable("x-powered-by");
+  app.set("trust proxy", 1); // di Vercel, alamat pengunjung dan HTTPS diteruskan lewat perantara
   app.use((_req, res, next) => {
     res.set("X-Content-Type-Options", "nosniff");
     next();
   });
+  // Hanya JSON kecil yang diterima.
+  app.use(express.json({ limit: "5kb" }));
 
   app.get("/api/sehat", (_req, res) => {
     res.json({ sehat: true });
@@ -37,12 +43,27 @@ export function buatApp(db: Db) {
     res.json(kamar);
   });
 
+  // Jawaban yang bergantung pada siapa yang masuk tidak boleh disimpan di tengah jalan.
+  app.use(["/api/saya", "/api/masuk", "/api/coba", "/api/keluar", "/api/penghuni", "/api/pemilik"], (_req, res, next) => {
+    res.set("Cache-Control", "no-store");
+    next();
+  });
+  app.use("/api", ruteAkun(db));
+  app.use("/api/penghuni", rutePenghuni(db));
+  app.use("/api/pemilik", rutePemilik(db));
+
   app.use("/api", (_req, res) => {
     res.status(404).json({ pesan: "Alamat tidak ditemukan." });
   });
 
   // Rincian kesalahan hanya dicatat di server, tidak dikirim ke pengunjung.
   const tangani: ErrorRequestHandler = (err, _req, res, _next) => {
+    // Isian yang rusak atau terlalu besar adalah kesalahan pengirim, bukan server.
+    const kode = (err as { status?: number }).status;
+    if (kode && kode >= 400 && kode < 500) {
+      res.status(kode).json({ pesan: "Isian tidak bisa dibaca." });
+      return;
+    }
     console.error(err);
     res.status(500).json({ pesan: "Server sedang bermasalah. Coba lagi sebentar." });
   };

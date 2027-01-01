@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router";
 import { useData, type Kamar, type Kos } from "../data.ts";
 import { Denah } from "../komponen/Denah.tsx";
+import { MenuAkun } from "../komponen/MenuAkun.tsx";
 import { RincianKamar } from "../komponen/RincianKamar.tsx";
 import { NAMA_STATUS, rupiah } from "../format.ts";
 import gaya from "./Beranda.module.css";
@@ -56,6 +57,7 @@ function Isi({ kos, kamar, nomor }: { kos: Kos; kamar: Kamar[]; nomor?: string }
   return (
     <div className={`${gaya.halaman} ${nomor ? gaya.adaRincian : ""}`}>
       <header className={gaya.kepala}>
+        <MenuAkun />
         <h1>{kos.nama}</h1>
         <p className={gaya.contoh}>Contoh kos untuk portofolio. Semua datanya karangan.</p>
         <p className={gaya.ringkas}>

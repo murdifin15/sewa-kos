@@ -4,15 +4,24 @@ import { createRoot } from "react-dom/client";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router";
 import "./gaya/dasar.css";
 import { Beranda } from "./halaman/Beranda.tsx";
+import { Masuk } from "./halaman/Masuk.tsx";
+import { Pemilik } from "./halaman/Pemilik.tsx";
+import { Penghuni } from "./halaman/Penghuni.tsx";
+import { PenyediaSesi } from "./sesi.tsx";
 
 createRoot(document.getElementById("akar")!).render(
   <StrictMode>
     <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<Beranda />} />
-        <Route path="/kamar/:nomor" element={<Beranda />} />
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
+      <PenyediaSesi>
+        <Routes>
+          <Route path="/" element={<Beranda />} />
+          <Route path="/kamar/:nomor" element={<Beranda />} />
+          <Route path="/masuk" element={<Masuk />} />
+          <Route path="/penghuni" element={<Penghuni />} />
+          <Route path="/pemilik" element={<Pemilik />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </PenyediaSesi>
     </BrowserRouter>
   </StrictMode>,
 );

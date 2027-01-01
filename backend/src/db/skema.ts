@@ -50,6 +50,13 @@ export const sesi = pgTable("sesi", {
   kedaluwarsa: timestamp("kedaluwarsa", { withTimezone: true }).notNull(),
 });
 
+// Penghitung percobaan masuk. Disimpan di database karena ingatan server di Vercel tidak bertahan.
+export const percobaanMasuk = pgTable("percobaan_masuk", {
+  kunci: text("kunci").primaryKey(), // hasil acak dari alamat pengunjung dan nama pengguna
+  jumlah: integer("jumlah").notNull(),
+  sampai: timestamp("sampai", { withTimezone: true }).notNull(),
+});
+
 export const pesanan = pgTable(
   "pesanan",
   {

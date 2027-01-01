@@ -1,6 +1,6 @@
 # Tasks: Sewa Kos
 
-**Sekarang: tahap 2, menunggu proyek Vercel dan database Neon.** Kode untuk tayang sudah siap dan lolos build Vercel di laptop. Tahap 3 dan 4 dikerjakan lebih dulu.
+**Sekarang: tahap 1 sampai 5 selesai. Berikutnya tahap 6 (booking).**
 
 Tugas dicentang hanya bila sudah terbukti. Tiap tahap ditutup dengan penjelasan singkat apa yang dibuat dan kenapa.
 
@@ -11,8 +11,8 @@ Tugas dicentang hanya bila sudah terbukti. Tiap tahap ditutup dengan penjelasan 
 
 ## Tahap 2. Uji tayang paling awal (perlu akunmu dan izinmu)
 - [x] Buat repo `sewa-kos` di GitHub (publik, https://github.com/murdifin15/sewa-kos)
-- [ ] Kamu membuat akun Neon dan menyambungkannya ke proyek Vercel
-- [ ] Halaman kecil dan satu alamat API yang membaca database, tayang di Vercel
+- [x] Kamu membuat akun Neon dan menyambungkannya ke proyek Vercel (database `sewa-kos-db`, Singapore, paket Free)
+- [x] Halaman kecil dan satu alamat API yang membaca database, tayang di Vercel (https://sewa-kos-nine.vercel.app)
 
 ## Tahap 3. Database dan data contoh
 - [x] Skema dan migrasi semua tabel
@@ -26,8 +26,8 @@ Tugas dicentang hanya bila sudah terbukti. Tiap tahap ditutup dengan penjelasan 
 - [x] **Kamu melihatnya sebelum lanjut** (disetujui 1 Januari 2027)
 
 ## Tahap 5. Masuk dan peran
-- [ ] Masuk, keluar, dan tombol "Coba sebagai"
-- [ ] Server menolak peran yang salah, dibuktikan dengan uji
+- [x] Masuk, keluar, dan tombol "Coba sebagai" (percobaan masuk dibatasi lima kali per 15 menit)
+- [x] Server menolak peran yang salah, dibuktikan dengan uji
 
 ## Tahap 6. Booking
 - [ ] Pesan kamar dan uang muka (simulasi)
