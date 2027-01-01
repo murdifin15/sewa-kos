@@ -1,7 +1,8 @@
 // Denah satu lantai. Tiap kamar adalah tautan, jadi bisa dipilih dengan keyboard.
 // Beranda mengisinya dengan status kamar, pantauan pemilik dengan status tagihan.
-import type { CSSProperties } from "react";
 import { Link } from "react-router";
+import type { Kamar } from "../data.ts";
+import { NAMA_STATUS, rupiah } from "../format.ts";
 import gaya from "./Denah.module.css";
 
 export type Ruangan = {
@@ -28,7 +29,6 @@ type Isi = { ruangan: Ruangan[]; lantai: number; terpilih?: string; ganti?: bool
 
 export function Denah({ ruangan, lantai, terpilih, ganti }: Isi) {
   const diLantai = ruangan.filter((k) => k.lantai === lantai);
-  const arsir = `arsir-${lantai}`;
 
   return (
     <svg
@@ -36,15 +36,7 @@ export function Denah({ ruangan, lantai, terpilih, ganti }: Isi) {
       viewBox="0 0 400 300"
       role="group"
       aria-label={`Denah lantai ${lantai}`}
-      style={{ "--arsir": `url(#${arsir})` } as CSSProperties}
     >
-      <defs>
-        <pattern id={arsir} width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-          <rect width="8" height="8" fill="var(--semen)" />
-          <rect width="2.5" height="8" fill="#465756" />
-        </pattern>
-      </defs>
-
       <rect className={gaya.lantai} x="4" y="4" width="296" height="292" />
       <text className={gaya.label} x="118" y="155">Lorong</text>
       {/* Tangga di ujung lorong */}
@@ -77,11 +69,8 @@ export function Denah({ ruangan, lantai, terpilih, ganti }: Isi) {
           >
             <rect className={gaya.bidang} x={x} y={y} width={LEBAR} height={TINGGI} />
             <line className={gaya.pintu} x1={x + 32} y1={pintuY} x2={x + 62} y2={pintuY} />
-            <rect className={gaya.pelat} x={x + 22} y={y + 27} width="50" height="34" rx="6" />
-            <circle className={gaya.sekrup} cx={x + 28} cy={y + 44} r="1.8" />
-            <circle className={gaya.sekrup} cx={x + 66} cy={y + 44} r="1.8" />
-            <text className={gaya.nomor} x={x + 47} y={y + 51}>{k.nomor}</text>
-            <text className={gaya.status} x={x + 47} y={y + 84}>{k.teks}</text>
+            <text className={gaya.nomor} x={x + 47} y={y + 54}>{k.nomor}</text>
+            <text className={gaya.status} x={x + 47} y={y + 76}>{k.teks}</text>
             <rect className={gaya.bingkai} x={x + 3} y={y + 3} width={LEBAR - 6} height={TINGGI - 6} />
             {k.tanda && (
               <g className={gaya.tanda}>
@@ -103,4 +92,15 @@ function Ruang({ x, y, tinggi, nama, putus }: { x: number; y: number; tinggi: nu
       <text className={gaya.label} x={x + 44} y={y + tinggi / 2 + 5}>{nama}</text>
     </g>
   );
+}
+
+export function ruanganKamar(kamar: Kamar[]): Ruangan[] {
+  return kamar.map((k) => ({
+    nomor: k.nomor,
+    lantai: k.lantai,
+    ke: `/kamar/${k.nomor}`,
+    keadaan: k.status,
+    teks: NAMA_STATUS[k.status],
+    label: `Kamar ${k.nomor}, ${k.tipe.nama}, ${rupiah(k.tipe.harga)} sebulan, ${NAMA_STATUS[k.status]}`,
+  }));
 }

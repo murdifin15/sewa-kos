@@ -1,27 +1,30 @@
-/* Empat menu selalu satu baris, juga di HP kecil. */
-.menu {
+.ringkasan {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 4px;
-  max-width: 520px;
-  margin-bottom: 20px;
+  gap: 12px;
+  margin: 20px 0 0;
 }
 
-.menu a {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 44px;
-  font-size: 0.9375rem;
-  font-weight: 700;
-  color: var(--tinta);
-  text-decoration: none;
-  border-radius: 8px;
+.ringkasan > div {
+  padding: 16px 18px;
+  background: var(--krem);
+  border-radius: 16px;
 }
 
-.menu a[aria-current="page"] {
-  color: var(--putih);
-  background: var(--tinta);
+.ringkasan dt {
+  font-size: 0.875rem;
+  color: var(--abu);
+}
+
+.ringkasan dd {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.ringkasan dd.rinci {
+  font-size: 0.8125rem;
+  font-weight: 400;
 }
 
 /* Di HP daftar tindakan di atas denah, di laptop di sampingnya. */
@@ -45,7 +48,7 @@
   font-weight: 600;
   color: var(--tinta);
   text-decoration: none;
-  border-bottom: 2px solid var(--garis);
+  border-bottom: 1px solid var(--garis);
 }
 
 .perlu a span:last-child {
@@ -86,11 +89,13 @@
 .warna {
   width: 16px;
   height: 16px;
-  border: 2px solid var(--tinta);
+  border: 1px solid var(--garis-isian);
+  border-radius: 3px;
 }
 
+/* Sama dengan warna kamar di denah. */
 .lunas {
-  background: var(--tegel);
+  background: #dfe6d5;
 }
 
 .belum {
@@ -98,19 +103,19 @@
 }
 
 .terlambat {
-  background: var(--bata);
+  background: #f6ddd8;
 }
 
 .terisi {
-  background: repeating-linear-gradient(45deg, var(--semen) 0 3px, #465756 3px 5px);
+  background: #ece8e2;
 }
 
 .dipesan {
-  background: var(--kuningan);
+  background: #f5e6c4;
 }
 
 .kosong {
-  background: var(--dinding);
+  background: var(--krem);
   border-style: dashed;
 }
 
@@ -153,13 +158,16 @@
   font-weight: 700;
 }
 
-@media (min-width: 900px) {
-  .pantauan {
-    grid-template-columns: minmax(0, 560px) minmax(0, 1fr);
-    align-items: start;
+@media (min-width: 700px) {
+  .ringkasan {
+    grid-template-columns: 2fr 1fr 1fr;
   }
+}
 
-  .denah {
-    order: -1;
+@media (min-width: 1100px) {
+  .pantauan {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
+    column-gap: 40px;
+    align-items: start;
   }
 }

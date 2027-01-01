@@ -1,0 +1,121 @@
+.isi {
+  max-width: 1152px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.atas {
+  background: var(--putih);
+}
+
+.contoh {
+  padding: 5px 16px;
+  font-size: 0.8125rem;
+  text-align: center;
+  color: var(--abu);
+  background: var(--krem);
+}
+
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 24px;
+  min-height: 80px;
+}
+
+.merek {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-right: auto;
+  font-size: 1.125rem;
+  font-weight: 800;
+  color: var(--tinta);
+  text-decoration: none;
+}
+
+.tautan {
+  display: flex;
+  gap: 28px;
+}
+
+.tautan a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--tinta);
+  text-decoration: none;
+}
+
+.tautan a:hover {
+  color: var(--aksen);
+}
+
+.pesan {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 20px;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--putih);
+  background: var(--aksen);
+  border-radius: 999px;
+  text-decoration: none;
+}
+
+.kaki {
+  margin-top: 72px;
+  font-size: 0.875rem;
+  color: #e9ded6;
+  background: var(--aksen);
+}
+
+.kaki > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 28px;
+  padding-bottom: 28px;
+}
+
+.kaki strong {
+  display: block;
+  font-size: 1.75rem;
+  letter-spacing: -0.02em;
+  color: var(--putih);
+}
+
+/* Di HP tautan bagian turun ke baris kedua. */
+@media (max-width: 759px) {
+  .menu {
+    min-height: 68px;
+    column-gap: 10px;
+    padding-top: 4px;
+    padding-bottom: 4px;
+  }
+
+  .tautan {
+    order: 1;
+    width: 100%;
+    gap: 24px;
+  }
+
+  .merek {
+    font-size: 1rem;
+  }
+
+  .pesan {
+    display: none;
+  }
+
+  /* Setelah masuk, satu baris saja: tautan bagian tidak diperlukan. */
+  .sudahMasuk .tautan {
+    display: none;
+  }
+}

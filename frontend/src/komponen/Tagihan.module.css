@@ -10,7 +10,7 @@
 }
 
 .lunas {
-  color: var(--tegel);
+  color: var(--aksen);
 }
 
 /* Cap pada kuitansi */
@@ -19,8 +19,8 @@
   padding: 2px 16px;
   font-size: 1.5rem;
   font-weight: 800;
-  color: var(--tegel);
-  border: 4px double var(--tegel);
+  color: var(--aksen);
+  border: 4px double var(--aksen);
   border-radius: 8px;
   transform: rotate(-6deg);
 }
@@ -64,27 +64,27 @@
 .cara input {
   width: 20px;
   height: 20px;
-  accent-color: var(--tegel);
+  accent-color: var(--aksen);
 }
 
 .pengingat {
   width: 100%;
   margin-top: 16px;
   padding: 12px 16px;
-  font-weight: 600;
-  background: var(--kuningan);
+  background: #f8edd6;
+  border: 1px solid #e3c88e;
   border-radius: 8px;
 }
 
 .menunggu {
   margin-top: 16px;
-  color: var(--semen);
+  color: var(--abu);
 }
 
 .berhasil {
   margin-top: 8px;
   font-weight: 700;
-  color: var(--tegel);
+  color: var(--aksen);
 }
 
 .daftar {
@@ -116,8 +116,8 @@
   font: inherit;
   color: var(--tinta);
   background: var(--putih);
-  border: 2px solid var(--semen);
-  border-radius: 8px;
+  border: 1px solid var(--garis-isian);
+  border-radius: 6px;
 }
 
 .baris {

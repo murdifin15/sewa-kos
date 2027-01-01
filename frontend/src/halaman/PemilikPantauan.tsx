@@ -69,13 +69,25 @@ export function PemilikPantauan() {
   return (
     <>
       <h1>Pantauan</h1>
-      <p className={akun.angka}>
-        {rupiah(pemasukan.tagihan + pemasukan.uangMuka)} masuk di {namaBulan}
-      </p>
-      <p>
-        Dari tagihan {rupiah(pemasukan.tagihan)}, dari uang muka {rupiah(pemasukan.uangMuka)}. {terisi} dari{" "}
-        {kamar.length} kamar terisi.
-      </p>
+      <dl className={gaya.ringkasan}>
+        <div>
+          <dt>Masuk di {namaBulan}</dt>
+          <dd>{rupiah(pemasukan.tagihan + pemasukan.uangMuka)}</dd>
+          <dd className={gaya.rinci}>
+            Tagihan {rupiah(pemasukan.tagihan)}, uang muka {rupiah(pemasukan.uangMuka)}
+          </dd>
+        </div>
+        <div>
+          <dt>Kamar terisi</dt>
+          <dd>
+            {terisi} dari {kamar.length}
+          </dd>
+        </div>
+        <div>
+          <dt>Perlu ditindak</dt>
+          <dd>{tindakan.length}</dd>
+        </div>
+      </dl>
 
       <div className={gaya.pantauan}>
         <section className={gaya.perlu} aria-labelledby="judul-perlu">

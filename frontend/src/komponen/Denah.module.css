@@ -6,27 +6,26 @@
 
 .lantai {
   fill: var(--putih);
-  stroke: var(--tinta);
-  stroke-width: 4;
+  stroke: var(--garis-isian);
+  stroke-width: 1.5;
 }
 
 .terbuka {
   fill: none;
-  stroke: var(--semen);
-  stroke-width: 2;
-  stroke-dasharray: 7 6;
+  stroke: var(--garis-isian);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 5;
 }
 
 .label {
-  fill: var(--semen);
-  font-size: 14px;
-  font-weight: 600;
+  fill: var(--abu);
+  font-size: 13px;
   text-anchor: middle;
 }
 
 .tangga line {
   stroke: var(--garis);
-  stroke-width: 3;
+  stroke-width: 2;
 }
 
 .kamar {
@@ -35,54 +34,69 @@
 }
 
 .bidang {
-  stroke: var(--tinta);
+  fill: var(--putih);
+  stroke: var(--garis-isian);
+  stroke-width: 1.5;
+}
+
+.pintu {
+  stroke: var(--putih);
   stroke-width: 3;
 }
 
-.tersedia .bidang {
-  fill: var(--tegel);
+.nomor {
+  fill: var(--tinta);
+  font-size: 20px;
+  font-weight: 800;
+  text-anchor: middle;
+}
+
+.status {
+  fill: var(--abu);
+  font-size: 13px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+/* Status ditulis dengan kata, warnanya hanya membantu. */
+.tersedia .bidang,
+.lunas .bidang {
+  fill: #dfe6d5;
+}
+
+.tersedia .status,
+.tersedia .nomor,
+.lunas .status {
+  fill: #34461f;
 }
 
 .dipesan .bidang {
-  fill: var(--kuningan);
+  fill: #f5e6c4;
+}
+
+.dipesan .status {
+  fill: var(--tinta);
 }
 
 .terisi .bidang {
-  fill: var(--arsir);
-}
-
-/* Status tagihan di pantauan pemilik. */
-.lunas .bidang {
-  fill: var(--tegel);
-}
-
-.belum .bidang {
-  fill: var(--putih);
+  fill: #ece8e2;
 }
 
 .terlambat .bidang {
+  fill: #f6ddd8;
+}
+
+.terlambat .status {
   fill: var(--bata);
 }
 
 .kosong .bidang {
-  fill: var(--dinding);
-  stroke-dasharray: 8 6;
-}
-
-.belum .status,
-.kosong .status {
-  fill: var(--tinta);
-}
-
-.belum .pintu,
-.kosong .pintu {
-  stroke: var(--garis);
+  fill: var(--krem);
+  stroke-dasharray: 6 5;
 }
 
 .tanda circle {
   fill: var(--bata);
-  stroke: var(--putih);
-  stroke-width: 2;
 }
 
 .tanda text {
@@ -92,70 +106,21 @@
   text-anchor: middle;
 }
 
-.pintu {
-  stroke: var(--putih);
-  stroke-width: 5;
-}
-
-.pelat {
-  fill: var(--putih);
-  stroke: var(--tinta);
-  stroke-width: 1.5;
-}
-
-.sekrup {
-  fill: var(--semen);
-}
-
-.nomor {
-  fill: var(--tinta);
-  font-size: 19px;
-  font-weight: 800;
-  text-anchor: middle;
-}
-
-.status {
-  fill: var(--putih);
-  font-size: 14px;
-  font-weight: 700;
-  text-anchor: middle;
-}
-
-.dipesan .status {
-  fill: var(--tinta);
-}
-
 .bingkai {
   fill: none;
   stroke: transparent;
-  stroke-width: 5;
+  stroke-width: 2.5;
 }
 
 .kamar:hover .bingkai {
-  stroke: rgb(255 255 255 / 55%);
+  stroke: var(--garis-isian);
 }
 
 .kamar[aria-current="true"] .bingkai {
-  stroke: var(--putih);
-}
-
-.kamar[aria-current="true"] .bidang {
-  stroke-width: 7;
+  stroke: var(--tinta);
 }
 
 .kamar:focus-visible .bingkai {
-  stroke: var(--putih);
-  stroke-dasharray: 8 5;
-}
-
-.belum:hover .bingkai,
-.kosong:hover .bingkai {
-  stroke: rgb(23 50 58 / 25%);
-}
-
-.belum[aria-current="true"] .bingkai,
-.kosong[aria-current="true"] .bingkai,
-.belum:focus-visible .bingkai,
-.kosong:focus-visible .bingkai {
-  stroke: var(--tinta);
+  stroke: var(--aksen);
+  stroke-width: 4;
 }

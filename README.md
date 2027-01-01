@@ -1,6 +1,6 @@
 # Sewa Kos
 
-Contoh sistem sewa untuk satu tempat kos: pencari kos memesan kamar lewat denah, penghuni membayar tagihan dan melapor kerusakan, pemilik memantau semuanya. **Ini proyek contoh.** Kosnya karangan, datanya karangan, dan tidak ada uang atau pesan WhatsApp yang benar-benar dikirim.
+Contoh sistem sewa untuk satu tempat kos: pencari kos memilih kamar dari daftar berfoto lalu memesan, penghuni membayar tagihan dan melapor kerusakan, pemilik memantau semuanya. **Ini proyek contoh.** Kosnya karangan, datanya karangan, dan tidak ada uang atau pesan WhatsApp yang benar-benar dikirim.
 
 **Coba: https://sewa-kos-nine.vercel.app**
 
@@ -12,7 +12,7 @@ Rencananya ada di [PRD.md](PRD.md), tampilannya di [StyleGuide.md](StyleGuide.md
 
 | Siapa | Bisa apa |
 |---|---|
-| Pencari kos | Melihat kamar di denah dua lantai, memesan, membayar uang muka (simulasi) |
+| Pencari kos | Melihat kamar kosong beserta foto dan letaknya di denah, memesan, membayar uang muka (simulasi) |
 | Penghuni | Menyetujui kontrak, melihat tagihan sewa dan listrik, membayar (simulasi), melapor kerusakan |
 | Pemilik | Menerima atau menolak pesanan, mencatat meteran, menangani keluhan, melihat status tagihan di denah |
 
@@ -57,6 +57,7 @@ backend/
 frontend/
   src/halaman/   satu file per halaman
   src/komponen/  denah, kuitansi, dan bagian lain
+  src/foto/      foto contoh dari Unsplash (sumbernya di SUMBER.md)
 ```
 
 ## Menayangkan

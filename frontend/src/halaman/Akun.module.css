@@ -1,6 +1,7 @@
 /* Dipakai halaman masuk, penghuni, dan pemilik. */
 .bagian {
   display: flex;
+  min-width: 0;
   flex-direction: column;
   align-items: flex-start;
   margin-top: 28px;
@@ -15,18 +16,18 @@
   min-height: 48px;
   padding: 0 20px;
   font-weight: 700;
-  border-radius: 8px;
-  border: 2px solid var(--tegel);
+  border-radius: 999px;
+  border: 1px solid var(--aksen);
 }
 
 .utama {
-  background: var(--tegel);
+  background: var(--aksen);
   color: var(--putih);
 }
 
 .biasa {
   background: var(--putih);
-  color: var(--tegel);
+  color: var(--aksen);
 }
 
 .utama:disabled,
@@ -38,7 +39,7 @@
 .keterangan {
   margin: 4px 0 16px;
   font-size: 0.875rem;
-  color: var(--semen);
+  color: var(--abu);
 }
 
 .bagian label {
@@ -57,8 +58,8 @@
   font: inherit;
   color: var(--tinta);
   background: var(--putih);
-  border: 2px solid var(--semen);
-  border-radius: 8px;
+  border: 1px solid var(--garis-isian);
+  border-radius: 6px;
 }
 
 .gagal {
@@ -74,8 +75,8 @@
   margin-top: 20px;
   padding: 20px;
   background: var(--putih);
-  border: 3px solid var(--tinta);
-  border-radius: 12px;
+  border: 1px solid var(--garis);
+  border-radius: 16px;
 }
 
 .judulLembar {
@@ -92,7 +93,7 @@
 }
 
 .lembar dt {
-  color: var(--semen);
+  color: var(--abu);
 }
 
 .lembar dd {
@@ -112,7 +113,7 @@
   margin-top: 28px;
   padding-top: 14px;
   border-top: 2px solid var(--garis);
-  color: var(--semen);
+  color: var(--abu);
 }
 
 .tombol {
@@ -129,7 +130,7 @@
 .sobek {
   margin-top: 18px;
   padding-top: 16px;
-  border-top: 2px dashed var(--semen);
+  border-top: 2px dashed var(--abu);
 }
 
 .contohBayar {
@@ -138,7 +139,7 @@
   font-size: 1.5rem;
   font-weight: 800;
   text-align: center;
-  color: var(--semen);
+  color: var(--abu);
   border: 3px dashed var(--garis);
   border-radius: 8px;
 }
@@ -163,9 +164,9 @@
   width: 100%;
   margin-bottom: 8px;
   padding: 16px;
-  background: var(--putih);
-  border: 3px solid var(--tegel);
-  border-radius: 12px;
+  background: var(--krem);
+  border: 2px solid var(--aksen);
+  border-radius: 16px;
 }
 
 .akunBaru dl {
@@ -192,7 +193,7 @@
   width: 22px;
   min-height: 22px;
   height: 22px;
-  accent-color: var(--tegel);
+  accent-color: var(--aksen);
 }
 
 .utama:disabled {
@@ -209,7 +210,43 @@
   margin-top: 0;
 }
 
-/* Halaman pemilik selain pantauan selebar formulir. */
-.sempit {
-  max-width: 520px;
+/* Satu kolom di tengah, misalnya kontrak. */
+.tengah {
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.duaKolom {
+  display: grid;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.duaKolom > div {
+  min-width: 0;
+}
+
+.duaKolom [id] {
+  scroll-margin-top: 16px;
+}
+
+@media (min-width: 1100px) {
+  .duaKolom {
+    grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+    column-gap: 40px;
+    align-items: start;
+  }
+
+  .duaKolom > div:last-child > div:first-child > section {
+    margin-top: 20px;
+  }
+}
+
+.fotoLembar {
+  display: block;
+  width: 100%;
+  height: 200px;
+  margin-bottom: 16px;
+  object-fit: cover;
+  border-radius: 10px;
 }

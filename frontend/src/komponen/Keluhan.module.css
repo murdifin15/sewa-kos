@@ -30,7 +30,7 @@
 }
 
 .selesai {
-  color: var(--tegel);
+  color: var(--aksen);
 }
 
 .isi {
@@ -40,7 +40,7 @@
 
 .rinci,
 .kosong {
-  color: var(--semen);
+  color: var(--abu);
 }
 
 .rinci {
@@ -54,7 +54,7 @@
 .berhasil {
   margin: 8px 0;
   font-weight: 700;
-  color: var(--tegel);
+  color: var(--aksen);
 }
 
 .isian {
@@ -70,8 +70,8 @@
   font: inherit;
   color: var(--tinta);
   background: var(--putih);
-  border: 2px solid var(--semen);
-  border-radius: 8px;
+  border: 1px solid var(--garis-isian);
+  border-radius: 6px;
 }
 
 .isian select,

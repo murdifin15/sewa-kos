@@ -2,6 +2,7 @@
 import { useState, type FormEvent } from "react";
 import { Link, useParams } from "react-router";
 import { kirim, useData, type Kamar, type Kos } from "../data.ts";
+import { fotoKamar } from "../foto/index.ts";
 import { rupiah, tanggal } from "../format.ts";
 import { Halaman } from "../komponen/Halaman.tsx";
 import { Pelat } from "../komponen/Pelat.tsx";
@@ -22,7 +23,7 @@ export function Pesan() {
         <p>Memuat kamar...</p>
       ) : (
         <p className={gaya.gagal} role="alert">
-          Kamar tidak bisa dimuat. <Link to="/">Kembali ke denah</Link>
+          Kamar tidak bisa dimuat. <Link to="/#kamar">Kembali ke daftar kamar</Link>
         </p>
       )}
     </Halaman>
@@ -58,7 +59,7 @@ function Langkah({ kamar, syarat }: { kamar: Kamar; syarat: Kos["pemesanan"] }) 
       <>
         <h1>Kamar {kamar.nomor} tidak tersedia</h1>
         <p className={gaya.bagian}>
-          Kamar ini sudah {kamar.status === "terisi" ? "terisi" : "dipesan"}. <Link to="/">Pilih kamar lain di denah</Link>
+          Kamar ini sudah {kamar.status === "terisi" ? "terisi" : "dipesan"}. <Link to="/#kamar">Pilih kamar lain</Link>
         </p>
       </>
     );
@@ -82,6 +83,7 @@ function Langkah({ kamar, syarat }: { kamar: Kamar; syarat: Kos["pemesanan"] }) 
     <>
       <h1>Pesan kamar</h1>
       <div className={gaya.lembar}>
+        <img className={gaya.fotoLembar} src={fotoKamar(kamar)} alt={`Foto contoh kamar ${kamar.tipe.nama}`} />
         <div className={gaya.judulLembar}>
           <Pelat nomor={kamar.nomor} />
           <h2>Tipe {kamar.tipe.nama}</h2>
@@ -143,7 +145,7 @@ function Langkah({ kamar, syarat }: { kamar: Kamar; syarat: Kos["pemesanan"] }) 
         <div className={gaya.bagian}>
           {pesan && (
             <p className={gaya.gagal} role="alert">
-              {pesan} <Link to="/">Kembali ke denah</Link>
+              {pesan} <Link to="/#kamar">Kembali ke daftar kamar</Link>
             </p>
           )}
           <div className={gaya.tombol}>

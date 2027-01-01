@@ -3,6 +3,7 @@ import { kirim, useData, type Kos } from "../data.ts";
 import { rupiah, tanggal } from "../format.ts";
 import { Halaman } from "../komponen/Halaman.tsx";
 import { KeluhanSaya } from "../komponen/KeluhanSaya.tsx";
+import samping from "../komponen/Samping.module.css";
 import { Pelat } from "../komponen/Pelat.tsx";
 import { TagihanSaya } from "../komponen/TagihanSaya.tsx";
 import { Wajib } from "../komponen/Wajib.tsx";
@@ -21,7 +22,7 @@ type KamarSaya = {
 
 export function Penghuni() {
   return (
-    <Halaman>
+    <Halaman lebar>
       <Wajib peran="penghuni">
         <Isi />
       </Wajib>
@@ -44,36 +45,59 @@ function Isi() {
   }
 
   const { kamar } = muatan.data;
-  if (kamar && !kamar.kontrakDisetujuiPada) return <Kontrak kamar={kamar} selesai={muatan.segarkan} />;
-  return (
-    <>
-      <h1>Halo, {pengguna?.nama}</h1>
-      {kamar ? (
-        <>
-          <TagihanSaya />
-          <KeluhanSaya />
-          <section className={gaya.bagian} aria-labelledby="judul-kamar">
-            <h2 id="judul-kamar">Kamar saya</h2>
-            <div className={`${gaya.lembar} ${gaya.penuh}`}>
-              <div className={gaya.judulLembar}>
-                <Pelat nomor={kamar.nomor} />
-                <h3>Tipe {kamar.tipe}</h3>
-              </div>
-              <dl>
-                <dt>Sewa sebulan</dt>
-                <dd>{rupiah(kamar.harga)}</dd>
-                <dt>Ukuran</dt>
-                <dd>{kamar.ukuran}</dd>
-                <dt>Tanggal masuk</dt>
-                <dd>{tanggal(kamar.tanggalMasuk)}</dd>
-              </dl>
-            </div>
-          </section>
-        </>
-      ) : (
+  if (kamar && !kamar.kontrakDisetujuiPada) {
+    return (
+      <div className={gaya.tengah}>
+        <Kontrak kamar={kamar} selesai={muatan.segarkan} />
+      </div>
+    );
+  }
+  if (!kamar) {
+    return (
+      <>
+        <h1>Halo, {pengguna?.nama}</h1>
         <p className={gaya.bagian}>Kamu belum menempati kamar.</p>
-      )}
-    </>
+      </>
+    );
+  }
+  return (
+    <div className={samping.bingkai}>
+      <nav className={samping.menu} aria-label="Menu penghuni">
+        <a href="#tagihan">Tagihan</a>
+        <a href="#keluhan">Keluhan</a>
+        <a href="#kamar-saya">Kamar saya</a>
+      </nav>
+      <div className={samping.isi}>
+        <h1>Halo, {pengguna?.nama}</h1>
+        <div className={gaya.duaKolom}>
+          <div id="tagihan">
+            <TagihanSaya />
+          </div>
+          <div>
+            <div id="keluhan">
+              <KeluhanSaya />
+            </div>
+            <section id="kamar-saya" className={gaya.bagian} aria-labelledby="judul-kamar">
+              <h2 id="judul-kamar">Kamar saya</h2>
+              <div className={`${gaya.lembar} ${gaya.penuh}`}>
+                <div className={gaya.judulLembar}>
+                  <Pelat nomor={kamar.nomor} />
+                  <h3>Tipe {kamar.tipe}</h3>
+                </div>
+                <dl>
+                  <dt>Sewa sebulan</dt>
+                  <dd>{rupiah(kamar.harga)}</dd>
+                  <dt>Ukuran</dt>
+                  <dd>{kamar.ukuran}</dd>
+                  <dt>Tanggal masuk</dt>
+                  <dd>{tanggal(kamar.tanggalMasuk)}</dd>
+                </dl>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </div>
   );
 }
 

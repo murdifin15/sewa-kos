@@ -1,12 +1,13 @@
-// Rincian satu kamar: lembar dari bawah di HP, panel samping di laptop.
+// Rincian satu kamar: lembar dari bawah di HP, laci samping di laptop.
 import { useEffect, useRef } from "react";
 import { Link, useNavigate } from "react-router";
 import type { Kamar } from "../data.ts";
 import { NAMA_STATUS, rupiah } from "../format.ts";
-import { GambarKamar } from "./GambarKamar.tsx";
+import { fotoKamar } from "../foto/index.ts";
+import { Denah, ruanganKamar } from "./Denah.tsx";
 import gaya from "./RincianKamar.module.css";
 
-export function RincianKamar({ kamar, nomor }: { kamar?: Kamar; nomor: string }) {
+export function RincianKamar({ kamar, nomor, semua }: { kamar?: Kamar; nomor: string; semua: Kamar[] }) {
   const judul = useRef<HTMLHeadingElement>(null);
   const pindah = useNavigate();
 
@@ -33,17 +34,22 @@ export function RincianKamar({ kamar, nomor }: { kamar?: Kamar; nomor: string })
 
       {kamar ? (
         <>
+          <figure className={gaya.foto}>
+            <img src={fotoKamar(kamar)} alt={`Foto contoh kamar ${kamar.tipe.nama}`} />
+            <figcaption>Foto contoh</figcaption>
+          </figure>
           <p className={gaya.harga}>
             {rupiah(kamar.tipe.harga)} <span>sebulan, belum termasuk listrik</span>
           </p>
           <p className={`${gaya.status} ${gaya[kamar.status]}`}>{NAMA_STATUS[kamar.status]}</p>
-          <GambarKamar tipe={kamar.tipe.kode} />
           <p className={gaya.ukuran}>Ukuran {kamar.tipe.ukuran}</p>
           <ul className={gaya.fasilitas}>
             {kamar.tipe.fasilitas.map((f) => (
               <li key={f}>{f}</li>
             ))}
           </ul>
+          <h3 className={gaya.letak}>Letak di lantai {kamar.lantai}</h3>
+          <Denah ruangan={ruanganKamar(semua)} lantai={kamar.lantai} terpilih={nomor} />
           {kamar.status === "tersedia" ? (
             <Link className={gaya.pesan} to={`/pesan/${kamar.nomor}`}>
               Pesan kamar
@@ -55,7 +61,7 @@ export function RincianKamar({ kamar, nomor }: { kamar?: Kamar; nomor: string })
           )}
         </>
       ) : (
-        <p className={gaya.catatan}>Tidak ada kamar bernomor {nomor}. Pilih kamar di denah.</p>
+        <p className={gaya.catatan}>Tidak ada kamar bernomor {nomor}. Pilih kamar dari daftar.</p>
       )}
     </aside>
   );

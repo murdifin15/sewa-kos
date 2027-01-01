@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { kirim, useData } from "../data.ts";
 import { rupiah, tanggal } from "../format.ts";
 import { Pelat } from "../komponen/Pelat.tsx";
+import tabel from "../komponen/Tabel.module.css";
 import gaya from "./Akun.module.css";
 
 type Pesanan = {
@@ -50,7 +51,7 @@ export function PemilikPesanan() {
   };
 
   return (
-    <section className={gaya.sempit} aria-labelledby="judul-pesanan">
+    <section aria-labelledby="judul-pesanan">
       <h1 id="judul-pesanan">Pesanan</h1>
       <div ref={hasilTindakan} className={gaya.hasil}>
         {gagal && (
@@ -72,45 +73,63 @@ export function PemilikPesanan() {
         )}
       </div>
       {pesanan.data.length === 0 && <p>Belum ada pesanan. Pesanan dari pencari kos muncul di sini.</p>}
-      <ul className={gaya.daftar}>
-        {pesanan.data.map((p) => (
-          <li key={p.id} className={gaya.lembar}>
-            <div className={gaya.judulLembar}>
-              <Pelat nomor={p.nomor} />
-              <h2>{p.nama}</h2>
-            </div>
-            <dl>
-              <dt>Nomor HP</dt>
-              <dd>{p.telepon}</dd>
-              <dt>Tanggal masuk</dt>
-              <dd>{tanggal(p.tanggalMasuk)}</dd>
-              <dt>Uang muka</dt>
-              <dd>{rupiah(p.uangMuka)}</dd>
-            </dl>
-            <div className={gaya.tindakan}>
-              {p.status === "baru" && (
-                <div className={gaya.tombol}>
-                  <button className={gaya.utama} disabled={sibuk} onClick={() => tindak(p, "terima")}>
-                    Terima pesanan
-                  </button>
-                  <button className={gaya.biasa} disabled={sibuk} onClick={() => tindak(p, "tolak")}>
-                    Tolak
-                  </button>
-                </div>
-              )}
-              {p.status === "diterima" && (
-                <>
-                  <p>Diterima. Menunggu penghuni menyetujui kontrak.</p>
-                  <button className={gaya.biasa} disabled={sibuk} onClick={() => tindak(p, "pin")}>
-                    Buat PIN baru
-                  </button>
-                </>
-              )}
-              {p.status === "ditolak" && <p>Ditolak. Uang muka dikembalikan (simulasi).</p>}
-            </div>
-          </li>
-        ))}
-      </ul>
+      {pesanan.data.length > 0 && (
+        <table className={tabel.tabel}>
+          <thead>
+            <tr>
+              <th scope="col">Kamar</th>
+              <th scope="col">Pemesan</th>
+              <th scope="col">Tanggal masuk</th>
+              <th scope="col">Uang muka</th>
+              <th scope="col">Tindakan</th>
+            </tr>
+          </thead>
+          <tbody>
+            {pesanan.data.map((p) => (
+              <tr key={p.id}>
+                <td data-label="Kamar">
+                  <Pelat nomor={p.nomor} />
+                </td>
+                <td data-label="Pemesan">
+                  <div>
+                    <strong>{p.nama}</strong>
+                    <small>{p.telepon}</small>
+                  </div>
+                </td>
+                <td data-label="Tanggal masuk">
+                  <span>{tanggal(p.tanggalMasuk)}</span>
+                </td>
+                <td data-label="Uang muka">
+                  <span>{rupiah(p.uangMuka)}</span>
+                </td>
+                <td data-label="Tindakan">
+                  <div>
+                    {p.status === "baru" && (
+                      <div className={gaya.tombol}>
+                        <button className={gaya.utama} disabled={sibuk} onClick={() => tindak(p, "terima")}>
+                          Terima pesanan
+                        </button>
+                        <button className={gaya.biasa} disabled={sibuk} onClick={() => tindak(p, "tolak")}>
+                          Tolak
+                        </button>
+                      </div>
+                    )}
+                    {p.status === "diterima" && (
+                      <>
+                        <p>Diterima. Menunggu penghuni menyetujui kontrak.</p>
+                        <button className={gaya.biasa} disabled={sibuk} onClick={() => tindak(p, "pin")}>
+                          Buat PIN baru
+                        </button>
+                      </>
+                    )}
+                    {p.status === "ditolak" && <p>Ditolak. Uang muka dikembalikan (simulasi).</p>}
+                  </div>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
     </section>
   );
 }

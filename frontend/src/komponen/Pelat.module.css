@@ -1,34 +1,13 @@
 .pelat {
-  position: relative;
   display: inline-flex;
   align-items: center;
-  padding: 4px 20px;
-  font-size: 1.25rem;
+  justify-content: center;
+  min-width: 42px;
+  padding: 2px 8px;
+  font-size: 1rem;
   font-weight: 800;
-  background: var(--putih);
-  border: 2px solid var(--tinta);
-  border-radius: 7px;
-}
-
-/* Dua titik sekrup */
-.pelat::before,
-.pelat::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  width: 4px;
-  height: 4px;
-  margin-top: -2px;
-  border-radius: 50%;
-  background: var(--semen);
-}
-
-.pelat::before {
-  left: 7px;
-}
-
-.pelat::after {
-  right: 7px;
+  background: var(--krem);
+  border-radius: 6px;
 }
 
 .tersembunyi {

@@ -1,0 +1,99 @@
+/* Tabel di laptop. Di HP tiap baris menjadi satu blok dengan nama kolom di kirinya. */
+.tabel {
+  width: 100%;
+  margin-top: 12px;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  text-align: left;
+}
+
+.tabel thead {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.tabel,
+.tabel tbody,
+.tabel tr {
+  display: block;
+}
+
+.tabel tr {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--garis);
+}
+
+.tabel td {
+  display: grid;
+  grid-template-columns: 116px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  padding: 4px 0;
+  overflow-wrap: anywhere;
+}
+
+.tabel td::before {
+  content: attr(data-label);
+  color: var(--abu);
+}
+
+.tabel td > * {
+  grid-column: 2;
+  justify-self: start;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.tabel input {
+  max-width: 100%;
+}
+
+.tabel small {
+  display: block;
+  font-size: 0.8125rem;
+  color: var(--abu);
+}
+
+@media (min-width: 900px) {
+  .tabel {
+    display: table;
+  }
+
+  .tabel thead {
+    position: static;
+    display: table-header-group;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+  }
+
+  .tabel tbody {
+    display: table-row-group;
+  }
+
+  .tabel tr {
+    display: table-row;
+  }
+
+  .tabel th {
+    padding: 0 12px 10px 0;
+    font-weight: 600;
+    color: var(--abu);
+    border-bottom: 1px solid var(--tinta);
+  }
+
+  .tabel td {
+    display: table-cell;
+    padding: 12px 12px 12px 0;
+    vertical-align: top;
+    border-bottom: 1px solid var(--garis);
+  }
+
+  .tabel td::before {
+    content: none;
+  }
+}

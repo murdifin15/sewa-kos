@@ -1,0 +1,58 @@
+/* Menu samping di laptop, baris menu di atas pada HP. */
+.bingkai {
+  display: grid;
+  gap: 24px;
+}
+
+.menu {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 4px;
+  padding: 4px;
+  background: var(--krem);
+  border-radius: 16px;
+}
+
+.menu a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 4px;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--tinta);
+  text-align: center;
+  text-decoration: none;
+  border-radius: 999px;
+}
+
+.menu a[aria-current="page"] {
+  color: var(--putih);
+  background: var(--aksen);
+}
+
+.isi {
+  min-width: 0;
+}
+
+@media (min-width: 900px) {
+  .bingkai {
+    grid-template-columns: 200px minmax(0, 1fr);
+    column-gap: 40px;
+    align-items: start;
+  }
+
+  .menu {
+    position: sticky;
+    top: 16px;
+    grid-auto-flow: row;
+    padding: 8px;
+  }
+
+  .menu a {
+    justify-content: flex-start;
+    padding: 0 14px;
+  }
+}

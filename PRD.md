@@ -33,7 +33,7 @@ Mengikuti alur video acuan.
 
 ### 4.1 Cari dan cek kamar (pencari)
 - Denah tiap lantai. Tiap kamar berstatus **Tersedia**, **Dipesan**, atau **Terisi**.
-- Rincian kamar: tipe, harga per bulan, ukuran, fasilitas, gambar.
+- Rincian kamar: tipe, harga per bulan, ukuran, fasilitas, foto contoh, dan denah lantainya.
 - Fasilitas bersama, aturan kos, dan lokasi (karangan).
 
 Data awal: 12 kamar di 2 lantai, dua tipe.
@@ -91,7 +91,7 @@ Kontrak ini persetujuan di layar, bukan tanda tangan elektronik yang mengikat hu
 
 | Alamat | Untuk | Isi |
 |---|---|---|
-| `/` | Semua | Denah, kamar, fasilitas, aturan, lokasi |
+| `/` | Semua | Daftar kamar tersedia berfoto, denah, fasilitas, cara memesan, aturan, lokasi |
 | `/kamar/:nomor` | Semua | Rincian dan tombol pesan |
 | `/pesan/:nomor` | Pencari | Booking dan uang muka |
 | `/masuk` | Semua | Masuk, dan tombol coba |

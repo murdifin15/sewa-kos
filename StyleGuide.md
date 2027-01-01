@@ -2,26 +2,23 @@
 
 ## 1. Konsep
 
-**Denah kos sebagai pusat tampilan.** Orang mencari kos ingin tahu kamar mana yang kosong dan di sebelah mana. Pemilik ingin tahu kamar mana yang belum bayar. Keduanya dijawab oleh gambar yang sama: **denah lantai dengan pelat nomor kamar**.
+**Lapang.** Diubah 1 Januari 2027 setelah tiga contoh dibandingkan: latar putih, banyak ruang kosong, foto besar, dan tiap kamar kosong ditampilkan satu baris lengkap dengan foto, fasilitas, harga, dan tombol Pesan. Versi sebelumnya (denah besar, lalu ilustrasi) terasa seperti game dan kartun.
 
-Bahan tampilannya dari benda di rumah kos: pelat nomor di pintu, gantungan kunci, lantai tegel, dan kuitansi.
+Halaman penghuni dan pemilik memakai menu samping (di HP menjadi baris di atas), dan data berbentuk daftar ditampilkan sebagai tabel.
 
 ## 2. Warna
 
 | Nama | Kode | Dipakai untuk |
 |---|---|---|
-| Dinding | `#EEF3EF` | Latar halaman |
-| Tinta | `#17323A` | Teks dan garis denah |
-| Tegel | `#0F6B63` | Tombol utama, tautan, kamar **Tersedia** |
-| Kuningan | `#C08A2E` | Kamar **Dipesan**, pengingat, gantungan kunci |
+| Tinta | `#171412` | Teks |
+| Cokelat | `#2F1A10` | Tombol utama, tautan, bagian kaki |
+| Krem | `#F4F1EC` | Kartu dan panel |
+| Abu | `#6F675F` | Teks pendamping |
+| Garis | `#EAE6E0` | Pemisah |
+| Daun | `#DFE6D5` | Kamar tersedia atau lunas di denah |
 | Bata | `#A93A29` | **Terlambat**, keluhan baru, pesan gagal |
-| Semen | `#566968` | Kamar **Terisi**, teks pendamping |
 
-Bidang isian dan lembar kuitansi memakai putih.
-
-**Keterbacaan** (hasil hitung kontras): tinta di dinding 12,0; putih di tegel 6,4; putih di bata 6,3; semen di dinding 5,2; tinta di kuningan 4,5. Kuningan **tidak dipakai sebagai warna teks** di latar terang (2,7).
-
-Status selalu ditulis dengan kata, dan kamar terisi diberi arsir. Warna bukan satu-satunya pembeda.
+Latar halaman putih. Status selalu ditulis dengan kata. Warna bukan satu-satunya pembeda.
 
 ## 3. Huruf
 
@@ -40,71 +37,42 @@ Angka uang memakai lebar angka yang sama, supaya rata saat dibandingkan (diperik
 
 ## 4. Tata letak
 
-Dirancang untuk HP dulu. Teks rata kiri. Lebar isi paling besar 1100 px.
+Teks rata kiri. Lebar isi paling besar 1120 px. Di HP semua kolom menjadi satu.
 
-**Beranda (HP)**
-
-```
-┌──────────────────────────┐
-│ Kos Pondok Kenari  Masuk │
-│ Contoh kos, data karangan│
-│ Mulai Rp700.000 sebulan  │
-│                          │
-│ [Lantai 1] [Lantai 2]    │
-│ ┌──┬──┬──┐   ┌────────┐  │
-│ │01│02│03│   │ dapur  │  │
-│ ├──┴──┴──┤   └────────┘  │
-│ │ lorong │               │
-│ ├──┬──┬──┤   parkir      │
-│ │04│05│06│               │
-│ └──┴──┴──┘               │
-│ Tersedia Dipesan Terisi  │
-├──────────────────────────┤
-│ Kamar 03, Nyaman         │  lembar ini muncul
-│ Rp1.200.000 sebulan      │  saat kamar diketuk
-│ [ Pesan kamar ]          │
-└──────────────────────────┘
-```
-
-Di laptop, rincian kamar berada di samping kanan denah.
-
-**Penghuni: tagihan sebagai kuitansi**
+**Beranda (laptop)**
 
 ```
-┌──────────────────────────┐
-│ Kamar 05                 │
-│ Tagihan Februari         │
-│ Rp1.285.500              │
-│ Sewa          1.200.000  │
-│ Listrik 57 kWh   85.500  │
-│ Jatuh tempo 5 Februari   │
-│ [ Bayar ]                │
-├╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌┤
-│ Keluhan   [ Lapor ]      │
-└──────────────────────────┘
+┌ Pondok Kenari          Kamar Fasilitas Lokasi Masuk (Pesan kamar) ┐
+│ Judul, tombol, tiga angka   │  foto kamar besar                   │
+│ [foto gedung]  [foto teras]  │ fasilitas bersama                  │
+│                    Kamar tersedia                                 │
+│        Semua kamar | Standar | Nyaman                             │
+│ [foto] nama kamar          fasilitas        harga (Pesan)         │
+│ Denah semua kamar (dibuka bila perlu)                             │
+│ (1 Pilih kamar)   (2 Bayar uang muka)   (3 Terima akunmu)         │
+│ Aturan kos                   │ Lokasi                             │
+├───────────────────────────────────────────────────────────────────┤
+│ bagian kaki                                                       │
+└───────────────────────────────────────────────────────────────────┘
 ```
 
-**Pemilik**
+Rincian kamar muncul sebagai laci di sisi kanan (di HP: lembar dari bawah), berisi foto, harga, fasilitas, dan denah lantainya.
+
+**Penghuni dan pemilik**
 
 ```
-┌─────────────────────────────────────────────┐
-│ Bulan ini Rp9.400.000    10 dari 12 terisi  │
-│ ┌ denah dengan status ─┐ ┌ perlu ditindak ┐ │
-│ │ 01  02  03           │ │ 1 pesanan baru │ │
-│ │ lorong               │ │ Kamar 02 telat │ │
-│ │ 04  05  06           │ │ AC kamar 05    │ │
-│ └──────────────────────┘ └────────────────┘ │
-└─────────────────────────────────────────────┘
+┌ menu atas ────────────────────────────────┐
+│ Menu     │ judul                          │
+│ samping  │ ringkasan, tabel, atau kuitansi│
+└───────────────────────────────────────────┘
 ```
-
-Di HP, daftar "perlu ditindak" berada di atas denah.
 
 ## 5. Unsur khas
 
-- **Pelat nomor kamar:** persegi bersudut sedikit bulat, angka tebal, dua titik sekrup. Dipakai di denah, rincian, dan kuitansi.
-- **Denah:** garis tinta tegas, digambar dengan SVG. Tiap kamar adalah tautan yang bisa dipilih dengan keyboard, dengan keterangan lengkap (nomor, tipe, harga, status) untuk pembaca layar. Tombol lantai menyebut jumlah kamar kosong.
+- **Foto:** foto contoh dari Unsplash (sumbernya di `frontend/src/foto/SUMBER.md`), selalu disebut "foto contoh". Bisa diganti foto kos sendiri.
+- **Tombol:** berujung bulat penuh. Foto dan kartu bersudut 16 px.
+- **Denah:** garis tipis, status ditulis dengan kata. Tiap kamar adalah tautan yang bisa dipilih dengan keyboard.
 - **Kuitansi:** lembar putih dengan garis sobek, dan cap "Lunas" setelah dibayar.
-- **Gambar kamar:** ilustrasi buatan sendiri per tipe, bukan foto orang lain.
 
 ## 6. Gerak
 
@@ -124,9 +92,8 @@ Nama tindakan sama dari tombol sampai pesan berhasilnya.
 
 ## 8. Yang sengaja dihindari
 
-| Pilihan umum | Diganti dengan | Alasan |
+| Pilihan | Diganti dengan | Alasan |
 |---|---|---|
-| Foto besar di atas, lalu tiga kartu keunggulan | Denah kamar | Pertanyaan pertama pencari kos adalah kamar mana yang kosong |
-| Deretan kartu kamar yang seragam | Kamar di posisinya pada denah | Letak kamar adalah informasi |
-| Halaman pemilik berisi kotak-kotak angka | Denah yang sama, berisi status tagihan | Langsung terlihat kamar mana yang bermasalah |
-| Latar gelap dengan aksen hijau-kuning seperti di video acuan | Warna dinding dan tegel | Videonya acuan alur, bukan tampilan |
+| Denah sebagai seluruh halaman | Daftar kamar berfoto, denah sebagai penunjuk letak | Terasa seperti game |
+| Gambar buatan sebagai pengganti foto | Foto asli berlisensi bebas | Terlihat seperti kartun |
+| Foto dari situs acuan | Foto Unsplash | Bukan milik kita |
