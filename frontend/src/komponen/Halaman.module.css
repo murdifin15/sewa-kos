@@ -28,7 +28,13 @@
   color: var(--semen);
 }
 
-.isi {
+.isi,
+.isiLebar {
   max-width: 520px;
   margin-top: 28px;
+}
+
+.isiLebar {
+  max-width: none;
+  margin-top: 16px;
 }

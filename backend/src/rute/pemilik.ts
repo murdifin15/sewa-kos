@@ -2,8 +2,8 @@
 import { Router, type Request } from "express";
 import { z } from "zod";
 import { hariIniJakarta } from "../aturan/tanggal.ts";
-import { daftarKamar } from "../data/kamar.ts";
 import { daftarKeluhan, ubahKeluhan } from "../data/keluhan.ts";
+import { pantauan } from "../data/pantauan.ts";
 import { daftarPesanan, gantiPin, terimaPesanan, tolakPesanan } from "../data/pesanan.ts";
 import { catatMeteran, perbaruiTagihan, tagihanPemilik, type HasilMeteran } from "../data/tagihan.ts";
 import type { Db } from "../db/jenis.ts";
@@ -32,15 +32,10 @@ export function rutePemilik(db: Db) {
   const rute = Router();
   rute.use(wajibPeran(db, "pemilik"));
 
-  rute.get("/ringkasan", async (_req, res) => {
-    const kamar = await daftarKamar(db);
-    const jumlah = (status: string) => kamar.filter((k) => k.status === status).length;
-    res.json({
-      kamar: kamar.length,
-      terisi: jumlah("terisi"),
-      dipesan: jumlah("dipesan"),
-      tersedia: jumlah("tersedia"),
-    });
+  rute.get("/pantauan", async (_req, res) => {
+    const hariIni = hariIniJakarta();
+    await perbaruiTagihan(db, hariIni);
+    res.json(await pantauan(db, hariIni));
   });
 
   rute.get("/pesanan", async (_req, res) => {

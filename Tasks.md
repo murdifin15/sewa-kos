@@ -1,6 +1,6 @@
 # Tasks: Sewa Kos
 
-**Sekarang: tahap 1 sampai 8 selesai. Berikutnya tahap 9 (pantauan pemilik).**
+**Sekarang: tahap 1 sampai 9 selesai. Berikutnya tahap 10 (tugas harian).**
 
 Tugas dicentang hanya bila sudah terbukti. Tiap tahap ditutup dengan penjelasan singkat apa yang dibuat dan kenapa.
 
@@ -46,10 +46,11 @@ Tugas dicentang hanya bila sudah terbukti. Tiap tahap ditutup dengan penjelasan 
 - [x] Penghuni hanya melihat keluhannya sendiri (diuji)
 
 ## Tahap 9. Pantauan pemilik
-- [ ] Denah status tagihan, daftar perlu ditindak, pemasukan, kamar terisi
+- [x] Denah status tagihan, daftar perlu ditindak, pemasukan, kamar terisi
 
 ## Tahap 10. Tugas harian
 - [ ] Sekali sehari: terbitkan tagihan dan pengingat, kembalikan data contoh
+- [ ] Data contoh yang dikembalikan selalu memuat satu tagihan terlambat dan satu yang hampir jatuh tempo
 - [ ] Alamat tugas harian hanya bisa dipanggil Vercel
 
 ## Tahap 11. Uji dan rilis (masing-masing menunggu izinmu)

@@ -1,8 +1,20 @@
 // Denah satu lantai. Tiap kamar adalah tautan, jadi bisa dipilih dengan keyboard.
+// Beranda mengisinya dengan status kamar, pantauan pemilik dengan status tagihan.
+import type { CSSProperties } from "react";
 import { Link } from "react-router";
-import type { Kamar } from "../data.ts";
-import { NAMA_STATUS, rupiah } from "../format.ts";
 import gaya from "./Denah.module.css";
+
+export type Ruangan = {
+  nomor: string;
+  lantai: number;
+  ke: string;
+  /** Nama kelas warna di Denah.module.css. */
+  keadaan: string;
+  teks: string;
+  label: string;
+  /** Tanda seru di sudut kamar. */
+  tanda?: boolean;
+};
 
 const LEBAR = 94;
 const TINGGI = 112;
@@ -12,13 +24,22 @@ function posisi(urutan: number) {
   return { x: 8 + (urutan % 3) * 97, y: urutan < 3 ? 8 : 180 };
 }
 
-export function Denah({ kamar, lantai, terpilih }: { kamar: Kamar[]; lantai: number; terpilih?: string }) {
-  const diLantai = kamar.filter((k) => k.lantai === lantai);
+type Isi = { ruangan: Ruangan[]; lantai: number; terpilih?: string; ganti?: boolean };
+
+export function Denah({ ruangan, lantai, terpilih, ganti }: Isi) {
+  const diLantai = ruangan.filter((k) => k.lantai === lantai);
+  const arsir = `arsir-${lantai}`;
 
   return (
-    <svg className={gaya.denah} viewBox="0 0 400 300" role="group" aria-label={`Denah lantai ${lantai}`}>
+    <svg
+      className={gaya.denah}
+      viewBox="0 0 400 300"
+      role="group"
+      aria-label={`Denah lantai ${lantai}`}
+      style={{ "--arsir": `url(#${arsir})` } as CSSProperties}
+    >
       <defs>
-        <pattern id="arsir" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <pattern id={arsir} width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
           <rect width="8" height="8" fill="var(--semen)" />
           <rect width="2.5" height="8" fill="#465756" />
         </pattern>
@@ -48,10 +69,11 @@ export function Denah({ kamar, lantai, terpilih }: { kamar: Kamar[]; lantai: num
         return (
           <Link
             key={k.nomor}
-            to={`/kamar/${k.nomor}`}
-            className={`${gaya.kamar} ${gaya[k.status]}`}
+            to={k.ke}
+            replace={ganti}
+            className={`${gaya.kamar} ${gaya[k.keadaan]}`}
             aria-current={terpilih === k.nomor ? "true" : undefined}
-            aria-label={`Kamar ${k.nomor}, ${k.tipe.nama}, ${rupiah(k.tipe.harga)} sebulan, ${NAMA_STATUS[k.status]}`}
+            aria-label={k.label}
           >
             <rect className={gaya.bidang} x={x} y={y} width={LEBAR} height={TINGGI} />
             <line className={gaya.pintu} x1={x + 32} y1={pintuY} x2={x + 62} y2={pintuY} />
@@ -59,8 +81,14 @@ export function Denah({ kamar, lantai, terpilih }: { kamar: Kamar[]; lantai: num
             <circle className={gaya.sekrup} cx={x + 28} cy={y + 44} r="1.8" />
             <circle className={gaya.sekrup} cx={x + 66} cy={y + 44} r="1.8" />
             <text className={gaya.nomor} x={x + 47} y={y + 51}>{k.nomor}</text>
-            <text className={gaya.status} x={x + 47} y={y + 84}>{NAMA_STATUS[k.status]}</text>
+            <text className={gaya.status} x={x + 47} y={y + 84}>{k.teks}</text>
             <rect className={gaya.bingkai} x={x + 3} y={y + 3} width={LEBAR - 6} height={TINGGI - 6} />
+            {k.tanda && (
+              <g className={gaya.tanda}>
+                <circle cx={x + LEBAR - 15} cy={y + 15} r="10" />
+                <text x={x + LEBAR - 15} y={y + 20}>!</text>
+              </g>
+            )}
           </Link>
         );
       })}

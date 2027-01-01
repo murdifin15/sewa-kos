@@ -48,7 +48,48 @@
 }
 
 .terisi .bidang {
-  fill: url("#arsir");
+  fill: var(--arsir);
+}
+
+/* Status tagihan di pantauan pemilik. */
+.lunas .bidang {
+  fill: var(--tegel);
+}
+
+.belum .bidang {
+  fill: var(--putih);
+}
+
+.terlambat .bidang {
+  fill: var(--bata);
+}
+
+.kosong .bidang {
+  fill: var(--dinding);
+  stroke-dasharray: 8 6;
+}
+
+.belum .status,
+.kosong .status {
+  fill: var(--tinta);
+}
+
+.belum .pintu,
+.kosong .pintu {
+  stroke: var(--garis);
+}
+
+.tanda circle {
+  fill: var(--bata);
+  stroke: var(--putih);
+  stroke-width: 2;
+}
+
+.tanda text {
+  fill: var(--putih);
+  font-size: 15px;
+  font-weight: 800;
+  text-anchor: middle;
 }
 
 .pintu {
@@ -105,4 +146,16 @@
 .kamar:focus-visible .bingkai {
   stroke: var(--putih);
   stroke-dasharray: 8 5;
+}
+
+.belum:hover .bingkai,
+.kosong:hover .bingkai {
+  stroke: rgb(23 50 58 / 25%);
+}
+
+.belum[aria-current="true"] .bingkai,
+.kosong[aria-current="true"] .bingkai,
+.belum:focus-visible .bingkai,
+.kosong:focus-visible .bingkai {
+  stroke: var(--tinta);
 }

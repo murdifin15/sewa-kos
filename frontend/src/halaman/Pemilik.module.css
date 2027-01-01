@@ -1,0 +1,165 @@
+/* Empat menu selalu satu baris, juga di HP kecil. */
+.menu {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  max-width: 520px;
+  margin-bottom: 20px;
+}
+
+.menu a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--tinta);
+  text-decoration: none;
+  border-radius: 8px;
+}
+
+.menu a[aria-current="page"] {
+  color: var(--putih);
+  background: var(--tinta);
+}
+
+/* Di HP daftar tindakan di atas denah, di laptop di sampingnya. */
+.pantauan {
+  display: grid;
+  gap: 32px;
+  margin-top: 28px;
+}
+
+.perlu ul {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.perlu a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  font-weight: 600;
+  color: var(--tinta);
+  text-decoration: none;
+  border-bottom: 2px solid var(--garis);
+}
+
+.perlu a span:last-child {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.perlu a span.mendesak {
+  color: var(--bata);
+}
+
+.denah {
+  max-width: 560px;
+}
+
+.denah h3 {
+  margin: 16px 0 6px;
+  font-size: 1rem;
+}
+
+.legenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.legenda li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.warna {
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--tinta);
+}
+
+.lunas {
+  background: var(--tegel);
+}
+
+.belum {
+  background: var(--putih);
+}
+
+.terlambat {
+  background: var(--bata);
+}
+
+.terisi {
+  background: repeating-linear-gradient(45deg, var(--semen) 0 3px, #465756 3px 5px);
+}
+
+.dipesan {
+  background: var(--kuningan);
+}
+
+.kosong {
+  background: var(--dinding);
+  border-style: dashed;
+}
+
+.seru {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  font-weight: 800;
+  color: var(--putih);
+  background: var(--bata);
+  border-radius: 50%;
+}
+
+.rincian {
+  scroll-margin: 16px;
+  margin-top: 8px;
+}
+
+.rincian h3 {
+  margin: 0;
+}
+
+.rincian p {
+  margin-top: 8px;
+}
+
+.kepalaRincian {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.kepalaRincian a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+}
+
+@media (min-width: 900px) {
+  .pantauan {
+    grid-template-columns: minmax(0, 560px) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .denah {
+    order: -1;
+  }
+}

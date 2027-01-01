@@ -92,7 +92,8 @@ export async function isiContoh(db: Db, hariIni: string): Promise<void> {
       ...hitungTagihan({ sewa: harga, kwh: p.kwh, uangMuka: 0 }),
       jatuhTempo: tempo,
       status: p.lunas ? "lunas" : "belum",
-      dibayarPada: p.lunas ? new Date(`${tempo}T09:00:00+07:00`) : null,
+      // Yang dibayar sebelum jatuh tempo tidak boleh tercatat di masa depan.
+      dibayarPada: p.lunas ? new Date(`${tempo < hariIni ? tempo : hariIni}T09:00:00+07:00`) : null,
       caraBayar: p.lunas ? "transfer" : null,
     });
 
@@ -120,6 +121,7 @@ export async function isiContoh(db: Db, hariIni: string): Promise<void> {
     telepon: "0800-0000-0000", // karangan, bukan nomor orang
     tanggalMasuk: awalBulan(hariIni, 1),
     uangMuka: UANG_MUKA,
+    dibuatPada: new Date(`${hariIni}T08:00:00+07:00`),
   });
 }
 

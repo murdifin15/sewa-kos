@@ -209,3 +209,7 @@
   margin-top: 0;
 }
 
+/* Halaman pemilik selain pantauan selebar formulir. */
+.sempit {
+  max-width: 520px;
+}

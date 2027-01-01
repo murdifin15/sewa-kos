@@ -35,7 +35,8 @@ export function TagihanPemilik() {
   const { tagihan, meteran } = muatan.data;
   const pengingat = tagihan.filter((t) => t.pengingat);
   return (
-    <>
+    <div className={akun.sempit}>
+      <h1>Tagihan</h1>
       <section className={akun.bagian} aria-labelledby="judul-meteran">
         <h2 id="judul-meteran">Meteran listrik</h2>
         {meteran.length === 0 && <p>Belum ada penghuni yang perlu dicatat meterannya.</p>}
@@ -55,7 +56,7 @@ export function TagihanPemilik() {
       </section>
 
       <section className={akun.bagian} aria-labelledby="judul-tagihan">
-        <h2 id="judul-tagihan">Tagihan</h2>
+        <h2 id="judul-tagihan">Daftar tagihan</h2>
         <ul className={gaya.daftar}>
           {tagihan.map((t) => (
             <li key={t.id} className={gaya.baris}>
@@ -85,7 +86,7 @@ export function TagihanPemilik() {
           </p>
         ))}
       </section>
-    </>
+    </div>
   );
 }
 

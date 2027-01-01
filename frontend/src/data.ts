@@ -47,6 +47,29 @@ export type Keluhan = {
   dibuatPada: string;
 };
 
+export type Keadaan = "kosong" | "dipesan" | "terisi" | "lunas" | "belum" | "terlambat";
+
+export type Pantauan = {
+  bulan: string;
+  pemasukan: { tagihan: number; uangMuka: number };
+  terisi: number;
+  kamar: {
+    nomor: string;
+    lantai: number;
+    keadaan: Keadaan;
+    nama: string | null;
+    tagihan: { periode: string; total: number; jatuhTempo: string; status: Tagihan["status"] } | null;
+    keluhan: number;
+    keluhanBaru: boolean;
+  }[];
+  perlu: {
+    pesanan: { nomor: string; nama: string }[];
+    terlambat: { nomor: string; nama: string; periode: string; total: number }[];
+    keluhan: { nomor: string; jenis: Keluhan["jenis"] }[];
+    meteran: { nomor: string; periode: string }[];
+  };
+};
+
 export type Muatan<T> =
   | { keadaan: "memuat" }
   | { keadaan: "gagal"; ulangi: () => void }

@@ -82,7 +82,18 @@ function Isi({ kos, kamar, nomor }: { kos: Kos; kamar: Kamar[]; nomor?: string }
               ))}
             </div>
           </div>
-          <Denah kamar={kamar} lantai={lantai} terpilih={nomor} />
+          <Denah
+            ruangan={kamar.map((k) => ({
+              nomor: k.nomor,
+              lantai: k.lantai,
+              ke: `/kamar/${k.nomor}`,
+              keadaan: k.status,
+              teks: NAMA_STATUS[k.status],
+              label: `Kamar ${k.nomor}, ${k.tipe.nama}, ${rupiah(k.tipe.harga)} sebulan, ${NAMA_STATUS[k.status]}`,
+            }))}
+            lantai={lantai}
+            terpilih={nomor}
+          />
           <ul className={gaya.legenda}>
             {(["tersedia", "dipesan", "terisi"] as const).map((s) => (
               <li key={s}>

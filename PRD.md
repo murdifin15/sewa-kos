@@ -84,6 +84,8 @@ Kontrak ini persetujuan di layar, bukan tanda tangan elektronik yang mengikat hu
 - Denah dengan status kamar dan tagihan.
 - Daftar yang perlu ditindak: pesanan baru, tagihan terlambat, keluhan baru.
 - Pemasukan bulan ini dan jumlah kamar terisi.
+- Pemasukan = tagihan yang dibayar bulan itu, ditambah uang muka pesanan bulan itu yang tidak ditolak.
+- Meteran yang belum dicatat ikut di daftar tindakan bila tagihannya sudah waktunya terbit.
 
 ## 5. Layar
 
@@ -94,7 +96,8 @@ Kontrak ini persetujuan di layar, bukan tanda tangan elektronik yang mengikat hu
 | `/pesan/:nomor` | Pencari | Booking dan uang muka |
 | `/masuk` | Semua | Masuk, dan tombol coba |
 | `/penghuni` | Penghuni | Tagihan, bayar, kontrak, keluhan |
-| `/pemilik` | Pemilik | Pantauan, pesanan, tagihan, meteran, keluhan |
+| `/pemilik` | Pemilik | Pantauan: pemasukan, perlu ditindak, denah status tagihan |
+| `/pemilik/pesanan`, `/keluhan`, `/tagihan` | Pemilik | Pesanan; keluhan; meteran, tagihan, dan pengingat |
 
 ## 6. Data
 

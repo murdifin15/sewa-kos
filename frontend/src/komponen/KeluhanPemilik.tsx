@@ -12,8 +12,8 @@ export function KeluhanPemilik() {
   const muatan = useData<Laporan[]>("/api/pemilik/keluhan");
 
   return (
-    <section className={akun.bagian} aria-labelledby="judul-keluhan">
-      <h2 id="judul-keluhan">Keluhan</h2>
+    <section className={akun.sempit} aria-labelledby="judul-keluhan">
+      <h1 id="judul-keluhan">Keluhan</h1>
       {muatan.keadaan === "memuat" && <p>Memuat keluhan...</p>}
       {muatan.keadaan === "gagal" && (
         <>

@@ -52,7 +52,7 @@ const coba = async (peran: "pemilik" | "penghuni") => (await minta("/api/coba", 
 
 describe("peran diperiksa di server", () => {
   it("menolak yang belum masuk", async () => {
-    for (const jalur of ["/api/penghuni/kamar", "/api/pemilik/ringkasan"]) {
+    for (const jalur of ["/api/penghuni/kamar", "/api/pemilik/pantauan"]) {
       expect((await minta(jalur)).status).toBe(401);
       expect((await minta(jalur, { cookie: "sesi=karangan" })).status).toBe(401);
     }
@@ -62,10 +62,10 @@ describe("peran diperiksa di server", () => {
     const pemilik = await coba("pemilik");
     const penghuni = await coba("penghuni");
 
-    expect((await minta("/api/pemilik/ringkasan", { cookie: pemilik })).data).toMatchObject({ terisi: 7, kamar: 12 });
+    expect((await minta("/api/pemilik/pantauan", { cookie: pemilik })).data).toMatchObject({ terisi: 7 });
     expect((await minta("/api/penghuni/kamar", { cookie: pemilik })).status).toBe(403);
     expect((await minta("/api/penghuni/kamar", { cookie: penghuni })).data.kamar.nomor).toBe("02");
-    expect((await minta("/api/pemilik/ringkasan", { cookie: penghuni })).status).toBe(403);
+    expect((await minta("/api/pemilik/pantauan", { cookie: penghuni })).status).toBe(403);
   });
 
   it("tiap penghuni hanya mendapat kamarnya sendiri", async () => {
@@ -93,13 +93,13 @@ describe("sesi", () => {
     expect((await minta("/api/saya", { cookie })).data.pengguna.peran).toBe("pemilik");
     expect((await minta("/api/keluar", { cookie, kirim: true })).status).toBe(204);
     expect((await minta("/api/saya", { cookie })).data.pengguna).toBeNull();
-    expect((await minta("/api/pemilik/ringkasan", { cookie })).status).toBe(401);
+    expect((await minta("/api/pemilik/pantauan", { cookie })).status).toBe(401);
   });
 
   it("tidak berlaku lagi setelah kedaluwarsa", async () => {
     const cookie = await coba("pemilik");
     await database.db.update(s.sesi).set({ kedaluwarsa: new Date(Date.now() - 1000) });
-    expect((await minta("/api/pemilik/ringkasan", { cookie })).status).toBe(401);
+    expect((await minta("/api/pemilik/pantauan", { cookie })).status).toBe(401);
   });
 });
 

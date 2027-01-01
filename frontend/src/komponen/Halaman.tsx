@@ -4,7 +4,7 @@ import { Link } from "react-router";
 import { MenuAkun } from "./MenuAkun.tsx";
 import gaya from "./Halaman.module.css";
 
-export function Halaman({ children }: { children: ReactNode }) {
+export function Halaman({ children, lebar }: { children: ReactNode; lebar?: boolean }) {
   return (
     <div className={gaya.halaman}>
       <header className={gaya.kepala}>
@@ -12,7 +12,7 @@ export function Halaman({ children }: { children: ReactNode }) {
         <MenuAkun />
       </header>
       <p className={gaya.contoh}>Contoh kos untuk portofolio. Semua datanya karangan.</p>
-      <main className={gaya.isi}>{children}</main>
+      <main className={lebar ? gaya.isiLebar : gaya.isi}>{children}</main>
     </div>
   );
 }
