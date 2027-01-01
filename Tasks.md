@@ -1,6 +1,6 @@
 # Tasks: Sewa Kos
 
-**Sekarang: tahap 2, menunggu izin membuat repo dan akun Neon.** Kode untuk tayang sudah siap dan lolos build Vercel di laptop. Tahap 3 dan 4 dikerjakan lebih dulu.
+**Sekarang: tahap 2, menunggu proyek Vercel dan database Neon.** Kode untuk tayang sudah siap dan lolos build Vercel di laptop. Tahap 3 dan 4 dikerjakan lebih dulu.
 
 Tugas dicentang hanya bila sudah terbukti. Tiap tahap ditutup dengan penjelasan singkat apa yang dibuat dan kenapa.
 
@@ -10,7 +10,7 @@ Tugas dicentang hanya bila sudah terbukti. Tiap tahap ditutup dengan penjelasan 
 - [x] `npm run dev`, `cek`, `test`, dan `build` berjalan
 
 ## Tahap 2. Uji tayang paling awal (perlu akunmu dan izinmu)
-- [ ] Buat repo `sewa-kos` di GitHub
+- [x] Buat repo `sewa-kos` di GitHub (publik, https://github.com/murdifin15/sewa-kos)
 - [ ] Kamu membuat akun Neon dan menyambungkannya ke proyek Vercel
 - [ ] Halaman kecil dan satu alamat API yang membaca database, tayang di Vercel
 
