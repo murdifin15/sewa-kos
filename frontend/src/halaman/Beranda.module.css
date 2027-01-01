@@ -1,0 +1,150 @@
+.halaman {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+.kepala {
+  grid-column: 1 / -1;
+  margin-bottom: 24px;
+}
+
+.contoh {
+  margin-top: 6px;
+  font-size: 0.875rem;
+  color: var(--semen);
+}
+
+.ringkas {
+  margin-top: 10px;
+  font-size: 1.0625rem;
+  max-width: 60ch;
+}
+
+.utama {
+  min-width: 0;
+}
+
+.bagianDenah {
+  scroll-margin-top: 12px;
+}
+
+.barisDenah {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.lantai {
+  display: flex;
+  gap: 6px;
+}
+
+.lantai button,
+.tombol {
+  min-height: 44px;
+  padding: 0 16px;
+  font-weight: 700;
+  background: var(--putih);
+  border: 2px solid var(--tinta);
+  border-radius: 8px;
+}
+
+.lantai small {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.lantai button[aria-pressed="true"] {
+  background: var(--tinta);
+  color: var(--putih);
+}
+
+.legenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.legenda li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.contohWarna {
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--tinta);
+}
+
+.tersedia {
+  background: var(--tegel);
+}
+
+.dipesan {
+  background: var(--kuningan);
+}
+
+.terisi {
+  background: repeating-linear-gradient(45deg, var(--semen) 0 3px, #465756 3px 5px);
+}
+
+.keterangan {
+  display: grid;
+  gap: 24px;
+  margin-top: 36px;
+  padding-top: 24px;
+  border-top: 2px solid var(--garis);
+}
+
+.keterangan h2 {
+  margin-bottom: 8px;
+}
+
+.keterangan ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.pesan {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  padding: 32px 16px;
+}
+
+/* Ruang kosong supaya bagian bawah tidak tertutup lembar rincian di HP. */
+.adaRincian {
+  padding-bottom: 55vh;
+}
+
+@media (min-width: 700px) {
+  .keterangan {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 900px) {
+  .halaman {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    column-gap: 32px;
+    align-content: start;
+  }
+
+  .adaRincian {
+    grid-template-columns: minmax(0, 1fr) 340px;
+    padding-bottom: 48px;
+  }
+}

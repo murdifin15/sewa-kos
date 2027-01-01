@@ -1,0 +1,108 @@
+.denah {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.lantai {
+  fill: var(--putih);
+  stroke: var(--tinta);
+  stroke-width: 4;
+}
+
+.terbuka {
+  fill: none;
+  stroke: var(--semen);
+  stroke-width: 2;
+  stroke-dasharray: 7 6;
+}
+
+.label {
+  fill: var(--semen);
+  font-size: 14px;
+  font-weight: 600;
+  text-anchor: middle;
+}
+
+.tangga line {
+  stroke: var(--garis);
+  stroke-width: 3;
+}
+
+.kamar {
+  cursor: pointer;
+  outline: none;
+}
+
+.bidang {
+  stroke: var(--tinta);
+  stroke-width: 3;
+}
+
+.tersedia .bidang {
+  fill: var(--tegel);
+}
+
+.dipesan .bidang {
+  fill: var(--kuningan);
+}
+
+.terisi .bidang {
+  fill: url("#arsir");
+}
+
+.pintu {
+  stroke: var(--putih);
+  stroke-width: 5;
+}
+
+.pelat {
+  fill: var(--putih);
+  stroke: var(--tinta);
+  stroke-width: 1.5;
+}
+
+.sekrup {
+  fill: var(--semen);
+}
+
+.nomor {
+  fill: var(--tinta);
+  font-size: 19px;
+  font-weight: 800;
+  text-anchor: middle;
+}
+
+.status {
+  fill: var(--putih);
+  font-size: 14px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+.dipesan .status {
+  fill: var(--tinta);
+}
+
+.bingkai {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 5;
+}
+
+.kamar:hover .bingkai {
+  stroke: rgb(255 255 255 / 55%);
+}
+
+.kamar[aria-current="true"] .bingkai {
+  stroke: var(--putih);
+}
+
+.kamar[aria-current="true"] .bidang {
+  stroke-width: 7;
+}
+
+.kamar:focus-visible .bingkai {
+  stroke: var(--putih);
+  stroke-dasharray: 8 5;
+}

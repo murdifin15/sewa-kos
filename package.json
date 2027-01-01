@@ -1,0 +1,24 @@
+{
+  "name": "sewa-kos",
+  "private": true,
+  "license": "MIT",
+  "description": "Contoh sistem sewa kos: denah kamar, booking, tagihan, dan keluhan",
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "dev": "concurrently --kill-others --names backend,frontend --prefix-colors green,yellow \"npm run dev -w backend\" \"npm run dev -w frontend\"",
+    "cek": "npm run cek --workspaces",
+    "test": "npm test --workspaces",
+    "build": "npm run build -w backend && npm run build -w frontend",
+    "build:vercel": "npm run build && npm run siapkan -w backend"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}

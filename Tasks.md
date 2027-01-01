@@ -1,0 +1,58 @@
+# Tasks: Sewa Kos
+
+**Sekarang: tahap 2, menunggu izin membuat repo dan akun Neon.** Kode untuk tayang sudah siap dan lolos build Vercel di laptop. Tahap 3 dan 4 dikerjakan lebih dulu.
+
+Tugas dicentang hanya bila sudah terbukti. Tiap tahap ditutup dengan penjelasan singkat apa yang dibuat dan kenapa.
+
+## Tahap 1. Siapkan proyek
+- [x] Abaikan folder `/Web/` di git Karyaria, supaya kode ini tidak ikut ke repo Karyaria
+- [x] Susunan `backend/` (Node.js dengan Express 5) dan `frontend/` (React), dengan TypeScript dan Vitest
+- [x] `npm run dev`, `cek`, `test`, dan `build` berjalan
+
+## Tahap 2. Uji tayang paling awal (perlu akunmu dan izinmu)
+- [ ] Buat repo `sewa-kos` di GitHub
+- [ ] Kamu membuat akun Neon dan menyambungkannya ke proyek Vercel
+- [ ] Halaman kecil dan satu alamat API yang membaca database, tayang di Vercel
+
+## Tahap 3. Database dan data contoh
+- [x] Skema dan migrasi semua tabel
+- [x] Data contoh karangan: 12 kamar, penghuni, tagihan, keluhan
+- [x] Jalan di laptop dengan PGlite
+
+## Tahap 4. Etalase untuk pencari kos
+- [x] Denah dua lantai dengan status dari database
+- [x] Rincian kamar, fasilitas, aturan, dan lokasi
+- [x] Tangkapan layar HP dan laptop, lalu kritik hasilnya
+- [x] **Kamu melihatnya sebelum lanjut** (disetujui 1 Januari 2027)
+
+## Tahap 5. Masuk dan peran
+- [ ] Masuk, keluar, dan tombol "Coba sebagai"
+- [ ] Server menolak peran yang salah, dibuktikan dengan uji
+
+## Tahap 6. Booking
+- [ ] Pesan kamar dan uang muka (simulasi)
+- [ ] Pemilik menerima atau menolak
+- [ ] Kontrak digital dan akun penghuni
+- [ ] Dua pesanan untuk kamar yang sama: hanya satu berhasil (diuji)
+
+## Tahap 7. Tagihan dan pembayaran
+- [ ] Catat meteran dan hitung listrik
+- [ ] Tagihan terbit, jatuh tempo, dan terlambat, dengan uji tanggal
+- [ ] Pengingat H-3 dan isi pesan WhatsApp (tidak dikirim)
+- [ ] Bayar (simulasi), kuitansi, dan cap "Lunas"
+
+## Tahap 8. Keluhan
+- [ ] Penghuni melapor, pemilik mengubah status
+- [ ] Penghuni hanya melihat keluhannya sendiri (diuji)
+
+## Tahap 9. Pantauan pemilik
+- [ ] Denah status tagihan, daftar perlu ditindak, pemasukan, kamar terisi
+
+## Tahap 10. Tugas harian
+- [ ] Sekali sehari: terbitkan tagihan dan pengingat, kembalikan data contoh
+- [ ] Alamat tugas harian hanya bisa dipanggil Vercel
+
+## Tahap 11. Uji dan rilis (masing-masing menunggu izinmu)
+- [ ] Seluruh alur dijalani di situs tayang, dari HP dan laptop
+- [ ] README dan lisensi
+- [ ] Tambahkan karya web `sewa-kos` di Karyaria, lalu push

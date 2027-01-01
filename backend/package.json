@@ -1,0 +1,31 @@
+{
+  "name": "@sewa-kos/backend",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch src/server.ts",
+    "cek": "tsc",
+    "build": "tsc -p tsconfig.build.json",
+    "siapkan": "node dist/siapkan.js",
+    "test": "vitest run",
+    "migrasi": "drizzle-kit generate"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.4",
+    "@vercel/functions": "^4.0.10",
+    "drizzle-orm": "^0.45.4",
+    "express": "^5.3.0",
+    "pg": "^8.23.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite-socket": "^0.3.5",
+    "@types/express": "^5.0.6",
+    "@types/node": "^24.19.5",
+    "@types/pg": "^8.23.1",
+    "drizzle-kit": "^0.31.11",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}

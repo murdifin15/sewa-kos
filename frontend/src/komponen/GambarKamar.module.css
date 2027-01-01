@@ -1,0 +1,55 @@
+.gambar {
+  display: block;
+  width: 100%;
+  max-height: 220px;
+}
+
+.dinding {
+  fill: var(--putih);
+  stroke: var(--tinta);
+  stroke-width: 6;
+}
+
+.jendela {
+  stroke: var(--tegel);
+  stroke-width: 7;
+}
+
+.bukaan {
+  stroke: var(--putih);
+  stroke-width: 8;
+}
+
+.pintu {
+  fill: none;
+  stroke: var(--semen);
+  stroke-width: 2;
+}
+
+.benda,
+.alat,
+.bantal,
+.basah {
+  fill: var(--dinding);
+  stroke: var(--tinta);
+  stroke-width: 2;
+}
+
+.bantal {
+  fill: var(--putih);
+}
+
+.alat {
+  fill: var(--garis);
+}
+
+.basah {
+  fill: #dbe9e6;
+}
+
+.label {
+  fill: var(--tinta);
+  font-size: 15px;
+  font-weight: 600;
+  text-anchor: middle;
+}

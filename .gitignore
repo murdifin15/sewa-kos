@@ -1,0 +1,17 @@
+node_modules/
+dist/
+coverage/
+.vercel/
+
+# Database percobaan di laptop
+backend/.data/
+
+# Rahasia dan pengaturan pribadi
+.env
+.env.*
+!.env.example
+*.local
+
+*.log
+.DS_Store
+Thumbs.db
