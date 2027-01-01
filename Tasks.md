@@ -1,6 +1,6 @@
 # Tasks: Sewa Kos
 
-**Sekarang: tahap 1 sampai 9 selesai. Tahap 10 sudah jadi di laptop, menunggu `CRON_SECRET` diisi dan ditayangkan.**
+**Sekarang: tahap 1 sampai 10 selesai. Tahap 11 tinggal uji penghuni baru dari HP.**
 
 Tugas dicentang hanya bila sudah terbukti. Tiap tahap ditutup dengan penjelasan singkat apa yang dibuat dan kenapa.
 
@@ -49,11 +49,11 @@ Tugas dicentang hanya bila sudah terbukti. Tiap tahap ditutup dengan penjelasan 
 - [x] Denah status tagihan, daftar perlu ditindak, pemasukan, kamar terisi
 
 ## Tahap 10. Tugas harian
-- [ ] Sekali sehari: terbitkan tagihan dan pengingat, kembalikan data contoh
+- [x] Sekali sehari: terbitkan tagihan dan pengingat, kembalikan data contoh (terbukti lewat tombol Run di Vercel, 1 Januari 2027)
 - [x] Data contoh yang dikembalikan selalu memuat satu tagihan terlambat dan satu yang hampir jatuh tempo
-- [ ] Alamat tugas harian hanya bisa dipanggil Vercel
+- [x] Alamat tugas harian hanya bisa dipanggil Vercel
 
 ## Tahap 11. Uji dan rilis (masing-masing menunggu izinmu)
 - [ ] Seluruh alur dijalani di situs tayang, dari HP dan laptop
-- [ ] README dan lisensi
-- [ ] Tambahkan karya web `sewa-kos` di Karyaria, lalu push
+- [x] README dan lisensi
+- [x] Tambahkan karya web `sewa-kos` di Karyaria, lalu push

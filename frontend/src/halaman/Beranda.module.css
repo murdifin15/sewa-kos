@@ -147,4 +147,24 @@
     grid-template-columns: minmax(0, 1fr) 340px;
     padding-bottom: 48px;
   }
+
+  /* Satu lantai utuh harus muat di layar laptop. */
+  .bagianDenah {
+    max-width: 540px;
+  }
+
+  /* Selama belum ada kamar dipilih, keterangan kos mengisi sisi kanan denah. */
+  .halaman:not(.adaRincian) .utama {
+    display: grid;
+    grid-template-columns: minmax(0, 540px) minmax(0, 1fr);
+    column-gap: 48px;
+    align-items: start;
+  }
+
+  .halaman:not(.adaRincian) .keterangan {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+  }
 }
