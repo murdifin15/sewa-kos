@@ -7,6 +7,7 @@ import { daftarKamar } from "../src/data/kamar.ts";
 import { kamarSaya, setujuiKontrak } from "../src/data/penghuni.ts";
 import { buatPesanan, daftarPesanan, gantiPin, terimaPesanan, tolakPesanan } from "../src/data/pesanan.ts";
 import { cariPengguna } from "../src/data/akun.ts";
+import { bayarTagihan, catatMeteran, perbaruiTagihan, tagihanSaya } from "../src/data/tagihan.ts";
 import * as skema from "../src/db/skema.ts";
 import { MIGRASI } from "../src/db/buka.ts";
 import { isiBilaKosong } from "../src/db/contoh.ts";
@@ -48,6 +49,16 @@ describe("database saat tayang", () => {
     const pengguna = await cariPengguna(neon.db, "kamar03");
     expect(await setujuiKontrak(neon.db, pengguna!.id)).toBe(true);
     expect((await kamarSaya(neon.db, pengguna!.id))?.kontrakDisetujuiPada).toBeTruthy();
+  });
+
+  it("menerbitkan dan membayar tagihan", async () => {
+    await perbaruiTagihan(neon.db, "2027-01-11");
+    expect(await catatMeteran(neon.db, { nomor: "03", periode: "2027-01-01", angka: 500 }, "2027-01-11")).toBe("dicatat");
+    const { id } = (await cariPengguna(neon.db, "kamar03"))!;
+    const { tagihan } = await tagihanSaya(neon.db, id, "2027-01-11");
+    expect(tagihan[0]).toMatchObject({ total: 400_000, status: "belum" });
+    expect(tagihan[0]!.pengingat).toContain("Sinta");
+    expect(await bayarTagihan(neon.db, id, tagihan[0]!.id, "dompet")).toBe(true);
   });
 
   // Indeks unik adalah penjaga terakhir, jadi kodenya harus terbaca juga lewat driver ini.

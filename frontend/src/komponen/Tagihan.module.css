@@ -1,0 +1,140 @@
+/* Status ditulis dengan kata, warnanya hanya membantu. */
+.belum,
+.terlambat,
+.lunas {
+  font-weight: 700;
+}
+
+.terlambat {
+  color: var(--bata);
+}
+
+.lunas {
+  color: var(--tegel);
+}
+
+/* Cap pada kuitansi */
+.cap {
+  display: inline-block;
+  padding: 2px 16px;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--tegel);
+  border: 4px double var(--tegel);
+  border-radius: 8px;
+  transform: rotate(-6deg);
+}
+
+/* Satu gerak yang menonjol: cap menempel setelah pembayaran. */
+.menempel {
+  animation: menempel 0.45s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+
+@keyframes menempel {
+  from {
+    opacity: 0;
+    transform: scale(2.4) rotate(-18deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(-6deg);
+  }
+}
+
+.cara {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.cara legend {
+  padding: 0;
+  font-weight: 700;
+}
+
+.cara label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+}
+
+.cara input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--tegel);
+}
+
+.pengingat {
+  width: 100%;
+  margin-top: 16px;
+  padding: 12px 16px;
+  font-weight: 600;
+  background: var(--kuningan);
+  border-radius: 8px;
+}
+
+.menunggu {
+  margin-top: 16px;
+  color: var(--semen);
+}
+
+.berhasil {
+  margin-top: 8px;
+  font-weight: 700;
+  color: var(--tegel);
+}
+
+.daftar {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.meteran {
+  padding: 16px 0;
+  border-bottom: 2px solid var(--garis);
+}
+
+.rinci {
+  margin: 8px 0;
+}
+
+.isian {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.isian input {
+  width: 160px;
+  min-height: 48px;
+  padding: 0 12px;
+  font: inherit;
+  color: var(--tinta);
+  background: var(--putih);
+  border: 2px solid var(--semen);
+  border-radius: 8px;
+}
+
+.baris {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 2px solid var(--garis);
+}
+
+.siapa,
+.jumlah {
+  display: flex;
+  flex-direction: column;
+}
+
+.jumlah {
+  margin-left: auto;
+  text-align: right;
+}

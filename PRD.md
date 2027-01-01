@@ -62,6 +62,9 @@ Kontrak ini persetujuan di layar, bukan tanda tangan elektronik yang mengikat hu
 - Listrik: pemilik mencatat angka meteran, lalu sistem menghitung selisih dikali Rp1.500 per kWh (angka contoh). Bila meteran belum dicatat, tagihan menunggu.
 - Uang muka memotong tagihan pertama.
 - Status: **Belum dibayar**, **Lunas**, **Terlambat**.
+- Tagihan baru ada setelah kontrak disetujui. Tagihan pertama jatuh tempo di bulan masuk dan belum memakai listrik; angka meterannya menjadi angka awal.
+- Selisih meteran sebulan paling banyak 1.000 kWh, supaya salah ketik tertahan.
+- Tagihan dan pengingat diterbitkan saat halaman tagihan dibuka (aman diulang). Tugas harian di tahap 10 memanggil hal yang sama. Tagihan tidak pernah dibuat mundur.
 
 ### 4.4 Pengingat
 - Tiga hari sebelum jatuh tempo, sistem membuat pengingat untuk penghuni yang belum lunas.

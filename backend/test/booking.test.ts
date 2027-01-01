@@ -144,3 +144,29 @@ describe("pemilik menerima atau menolak", () => {
     expect((await coba(baru.pin)).status).toBe(200);
   });
 });
+
+describe("alamat tagihan", () => {
+  it("hanya untuk peran yang sesuai", async () => {
+    const pemilikMasuk = await pemilik();
+    const penghuni = (await minta("/api/coba", { isi: { peran: "penghuni" } })).cookie;
+    expect((await minta("/api/penghuni/tagihan")).status).toBe(401);
+    expect((await minta("/api/penghuni/tagihan", { cookie: pemilikMasuk })).status).toBe(403);
+    expect((await minta("/api/pemilik/tagihan", { cookie: penghuni })).status).toBe(403);
+    expect((await minta("/api/pemilik/meteran", { cookie: penghuni, isi: {} })).status).toBe(403);
+    expect((await minta("/api/pemilik/meteran", { cookie: pemilikMasuk, isi: { angka: "x" } })).status).toBe(400);
+  });
+
+  it("penghuni hanya melihat dan membayar tagihannya sendiri", async () => {
+    const dimas = (await minta("/api/coba", { isi: { peran: "penghuni" } })).cookie;
+    const { tagihan } = (await minta("/api/penghuni/tagihan", { cookie: dimas })).data;
+    expect(new Set(tagihan.map((t: { nomor: string }) => t.nomor))).toEqual(new Set(["02"]));
+
+    const semua = (await minta("/api/pemilik/tagihan", { cookie: await pemilik() })).data.tagihan;
+    const lain = semua.find((t: { nomor: string; status: string }) => t.nomor !== "02" && t.status !== "lunas");
+    const bayar = (id: number, cara = "qris") => minta(`/api/penghuni/tagihan/${id}/bayar`, { cookie: dimas, isi: { cara } });
+    expect((await bayar(lain.id)).status).toBe(409);
+    expect((await bayar(tagihan[0].id, "tunai")).status).toBe(400);
+    expect((await bayar(tagihan[0].id)).status).toBe(204);
+    expect((await bayar(tagihan[0].id)).status).toBe(409);
+  });
+});

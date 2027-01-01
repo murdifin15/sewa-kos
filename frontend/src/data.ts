@@ -21,6 +21,23 @@ export type Kos = {
   pemesanan: { uangMuka: number; palingCepat: string; palingLambat: string };
 };
 
+export type Tagihan = {
+  id: number;
+  nomor: string;
+  nama: string;
+  periode: string;
+  sewa: number;
+  kwh: number;
+  listrik: number;
+  potonganUangMuka: number;
+  total: number;
+  jatuhTempo: string;
+  status: "belum" | "lunas" | "terlambat";
+  dibayarPada: string | null;
+  caraBayar: "qris" | "transfer" | "dompet" | null;
+  pengingat: string | null;
+};
+
 export type Muatan<T> =
   | { keadaan: "memuat" }
   | { keadaan: "gagal"; ulangi: () => void }

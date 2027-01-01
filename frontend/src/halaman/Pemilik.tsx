@@ -4,6 +4,7 @@ import { kirim, useData } from "../data.ts";
 import { rupiah, tanggal } from "../format.ts";
 import { Halaman } from "../komponen/Halaman.tsx";
 import { Pelat } from "../komponen/Pelat.tsx";
+import { TagihanPemilik } from "../komponen/TagihanPemilik.tsx";
 import { Wajib } from "../komponen/Wajib.tsx";
 import gaya from "./Akun.module.css";
 
@@ -138,7 +139,9 @@ function Isi() {
         </ul>
       </section>
 
-      <p className={gaya.nanti}>Tagihan dan keluhan belum dibuat. Itu tahap berikutnya.</p>
+      <TagihanPemilik />
+
+      <p className={gaya.nanti}>Keluhan belum dibuat. Itu tahap berikutnya.</p>
     </>
   );
 }

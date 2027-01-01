@@ -1,6 +1,6 @@
 # Tasks: Sewa Kos
 
-**Sekarang: tahap 1 sampai 6 selesai. Berikutnya tahap 7 (tagihan).**
+**Sekarang: tahap 1 sampai 7 selesai. Berikutnya tahap 8 (keluhan).**
 
 Tugas dicentang hanya bila sudah terbukti. Tiap tahap ditutup dengan penjelasan singkat apa yang dibuat dan kenapa.
 
@@ -36,10 +36,10 @@ Tugas dicentang hanya bila sudah terbukti. Tiap tahap ditutup dengan penjelasan 
 - [x] Dua pesanan untuk kamar yang sama: hanya satu berhasil (diuji)
 
 ## Tahap 7. Tagihan dan pembayaran
-- [ ] Catat meteran dan hitung listrik
-- [ ] Tagihan terbit, jatuh tempo, dan terlambat, dengan uji tanggal
-- [ ] Pengingat H-3 dan isi pesan WhatsApp (tidak dikirim)
-- [ ] Bayar (simulasi), kuitansi, dan cap "Lunas"
+- [x] Catat meteran dan hitung listrik
+- [x] Tagihan terbit, jatuh tempo, dan terlambat, dengan uji tanggal
+- [x] Pengingat H-3 dan isi pesan WhatsApp (tidak dikirim)
+- [x] Bayar (simulasi), kuitansi, dan cap "Lunas"
 
 ## Tahap 8. Keluhan
 - [ ] Penghuni melapor, pemilik mengubah status

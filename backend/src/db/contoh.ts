@@ -2,11 +2,10 @@
 import { randomBytes } from "node:crypto";
 import { UANG_MUKA } from "../aturan/booking.ts";
 import { acakSandi } from "../aturan/sandi.ts";
+import { hitungTagihan } from "../aturan/tagihan.ts";
 import { awalBulan, jatuhTempo } from "../aturan/tanggal.ts";
 import type { Db } from "./jenis.ts";
 import * as s from "./skema.ts";
-
-export const TARIF_LISTRIK = 1500; // rupiah per kWh
 
 const TIPE = [
   {
@@ -86,15 +85,11 @@ export async function isiContoh(db: Db, hariIni: string): Promise<void> {
       { kamarId: kamar.id, bulan: periode, angka: meterLalu + p.kwh },
     ]);
 
-    const listrik = p.kwh * TARIF_LISTRIK;
     const tempo = jatuhTempo(periode, tanggalMasuk);
     await db.insert(s.tagihan).values({
       hunianId: hunian!.id,
       periode,
-      sewa: harga,
-      kwh: p.kwh,
-      listrik,
-      total: harga + listrik,
+      ...hitungTagihan({ sewa: harga, kwh: p.kwh, uangMuka: 0 }),
       jatuhTempo: tempo,
       status: p.lunas ? "lunas" : "belum",
       dibayarPada: p.lunas ? new Date(`${tempo}T09:00:00+07:00`) : null,

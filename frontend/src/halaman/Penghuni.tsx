@@ -3,6 +3,7 @@ import { kirim, useData, type Kos } from "../data.ts";
 import { rupiah, tanggal } from "../format.ts";
 import { Halaman } from "../komponen/Halaman.tsx";
 import { Pelat } from "../komponen/Pelat.tsx";
+import { TagihanSaya } from "../komponen/TagihanSaya.tsx";
 import { Wajib } from "../komponen/Wajib.tsx";
 import { useSesi } from "../sesi.tsx";
 import gaya from "./Akun.module.css";
@@ -47,24 +48,30 @@ function Isi() {
     <>
       <h1>Halo, {pengguna?.nama}</h1>
       {kamar ? (
-        <div className={gaya.lembar}>
-          <div className={gaya.judulLembar}>
-            <Pelat nomor={kamar.nomor} />
-            <h2>Tipe {kamar.tipe}</h2>
-          </div>
-          <dl>
-            <dt>Sewa sebulan</dt>
-            <dd>{rupiah(kamar.harga)}</dd>
-            <dt>Ukuran</dt>
-            <dd>{kamar.ukuran}</dd>
-            <dt>Tanggal masuk</dt>
-            <dd>{tanggal(kamar.tanggalMasuk)}</dd>
-          </dl>
-        </div>
+        <>
+          <TagihanSaya />
+          <section className={gaya.bagian} aria-labelledby="judul-kamar">
+            <h2 id="judul-kamar">Kamar saya</h2>
+            <div className={`${gaya.lembar} ${gaya.penuh}`}>
+              <div className={gaya.judulLembar}>
+                <Pelat nomor={kamar.nomor} />
+                <h3>Tipe {kamar.tipe}</h3>
+              </div>
+              <dl>
+                <dt>Sewa sebulan</dt>
+                <dd>{rupiah(kamar.harga)}</dd>
+                <dt>Ukuran</dt>
+                <dd>{kamar.ukuran}</dd>
+                <dt>Tanggal masuk</dt>
+                <dd>{tanggal(kamar.tanggalMasuk)}</dd>
+              </dl>
+            </div>
+          </section>
+        </>
       ) : (
         <p className={gaya.bagian}>Kamu belum menempati kamar.</p>
       )}
-      <p className={gaya.nanti}>Tagihan, pembayaran, dan lapor kerusakan belum dibuat. Itu tahap berikutnya.</p>
+      <p className={gaya.nanti}>Lapor kerusakan belum dibuat. Itu tahap berikutnya.</p>
     </>
   );
 }
