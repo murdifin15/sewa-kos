@@ -12,6 +12,13 @@ export function awalBulan(tanggal: string, geser = 0): string {
   return d.toISOString().slice(0, 10);
 }
 
+/** Tanggal yang berjarak `hari` dari `tanggal`. */
+export function tambahHari(tanggal: string, hari: number): string {
+  const d = new Date(`${tanggal}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + hari);
+  return d.toISOString().slice(0, 10);
+}
+
 /** Jatuh tempo mengikuti tanggal masuk. Tanggal 29 sampai 31 dianggap 28. */
 export function jatuhTempo(periode: string, tanggalMasuk: string): string {
   const hari = Math.min(Number(tanggalMasuk.slice(8, 10)), 28);

@@ -114,3 +114,93 @@
   border-top: 2px solid var(--garis);
   color: var(--semen);
 }
+
+.tombol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.gagal a {
+  color: var(--putih);
+}
+
+/* Garis sobek kuitansi */
+.sobek {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 2px dashed var(--semen);
+}
+
+.contohBayar {
+  margin: 8px 0;
+  padding: 18px;
+  font-size: 1.5rem;
+  font-weight: 800;
+  text-align: center;
+  color: var(--semen);
+  border: 3px dashed var(--garis);
+  border-radius: 8px;
+}
+
+.daftar {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tindakan {
+  margin-top: 16px;
+}
+
+.tindakan p {
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.akunBaru {
+  width: 100%;
+  margin-bottom: 8px;
+  padding: 16px;
+  background: var(--putih);
+  border: 3px solid var(--tegel);
+  border-radius: 12px;
+}
+
+.akunBaru dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 20px;
+  margin: 12px 0;
+}
+
+.akunBaru dd {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.bagian .centang {
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+}
+
+.bagian .centang input {
+  width: 22px;
+  min-height: 22px;
+  height: 22px;
+  accent-color: var(--tegel);
+}
+
+.utama:disabled {
+  cursor: default;
+}
+
+.hasil {
+  width: 100%;
+  scroll-margin: 16px;
+}
+

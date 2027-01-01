@@ -1,11 +1,14 @@
 import express, { type ErrorRequestHandler } from "express";
 import { z } from "zod";
+import { BATAS_HARI_MASUK, UANG_MUKA } from "./aturan/booking.ts";
+import { hariIniJakarta, tambahHari } from "./aturan/tanggal.ts";
 import { daftarKamar } from "./data/kamar.ts";
 import type { Db } from "./db/jenis.ts";
 import { INFO_KOS } from "./info-kos.ts";
 import { ruteAkun } from "./rute/akun.ts";
 import { rutePemilik } from "./rute/pemilik.ts";
 import { rutePenghuni } from "./rute/penghuni.ts";
+import { rutePesanan } from "./rute/pesanan.ts";
 
 const nomorKamar = z.string().regex(/^\d{2}$/);
 
@@ -26,7 +29,16 @@ export function buatApp(db: Db) {
 
   app.get("/api/kos", async (_req, res) => {
     const kamar = await daftarKamar(db);
-    res.json({ ...INFO_KOS, hargaMulai: Math.min(...kamar.map((k) => k.tipe.harga)) });
+    const hariIni = hariIniJakarta();
+    res.json({
+      ...INFO_KOS,
+      hargaMulai: Math.min(...kamar.map((k) => k.tipe.harga)),
+      pemesanan: {
+        uangMuka: UANG_MUKA,
+        palingCepat: hariIni,
+        palingLambat: tambahHari(hariIni, BATAS_HARI_MASUK),
+      },
+    });
   });
 
   app.get("/api/kamar", async (_req, res) => {
@@ -44,11 +56,12 @@ export function buatApp(db: Db) {
   });
 
   // Jawaban yang bergantung pada siapa yang masuk tidak boleh disimpan di tengah jalan.
-  app.use(["/api/saya", "/api/masuk", "/api/coba", "/api/keluar", "/api/penghuni", "/api/pemilik"], (_req, res, next) => {
+  app.use(["/api/saya", "/api/masuk", "/api/coba", "/api/keluar", "/api/pesanan", "/api/penghuni", "/api/pemilik"], (_req, res, next) => {
     res.set("Cache-Control", "no-store");
     next();
   });
   app.use("/api", ruteAkun(db));
+  app.use("/api", rutePesanan(db));
   app.use("/api/penghuni", rutePenghuni(db));
   app.use("/api/pemilik", rutePemilik(db));
 

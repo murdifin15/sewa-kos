@@ -1,12 +1,12 @@
 // Data karangan. Tanggalnya dihitung dari hari ini, supaya contohnya selalu terlihat baru.
 import { randomBytes } from "node:crypto";
+import { UANG_MUKA } from "../aturan/booking.ts";
 import { acakSandi } from "../aturan/sandi.ts";
 import { awalBulan, jatuhTempo } from "../aturan/tanggal.ts";
 import type { Db } from "./jenis.ts";
 import * as s from "./skema.ts";
 
 export const TARIF_LISTRIK = 1500; // rupiah per kWh
-export const UANG_MUKA = 300_000;
 
 const TIPE = [
   {

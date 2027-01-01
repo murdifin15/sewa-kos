@@ -52,6 +52,8 @@ Data awal: 12 kamar di 2 lantai, dua tipe.
 
 Satu kamar hanya boleh punya satu pesanan aktif. Aturan ini dijaga di database, bukan hanya di tampilan.
 
+Batasan tambahan: tanggal masuk paling jauh 60 hari dari hari ini. Satu pengunjung paling banyak lima kali mengirim pesanan per 15 menit. PIN penghuni 6 angka dan hanya ditampilkan sekali; selama kontrak belum disetujui, pemilik bisa membuat PIN baru.
+
 Kontrak ini persetujuan di layar, bukan tanda tangan elektronik yang mengikat hukum.
 
 ### 4.3 Tagihan bulanan

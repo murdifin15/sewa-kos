@@ -29,8 +29,8 @@ export function ruteAkun(db: Db) {
       return;
     }
     const { namaPengguna, sandi } = isi.data;
-    const alamat = req.ip ?? "";
-    if (!(await akun.bolehMencoba(db, alamat, namaPengguna))) {
+    const kunci = `${req.ip}|${namaPengguna}`;
+    if (!(await akun.bolehMencoba(db, kunci))) {
       res.status(429).json({ pesan: "Terlalu banyak percobaan. Coba lagi dalam 15 menit." });
       return;
     }
@@ -39,7 +39,7 @@ export function ruteAkun(db: Db) {
       res.status(401).json({ pesan: "Nama pengguna atau PIN salah." });
       return;
     }
-    await akun.hapusPercobaan(db, alamat, namaPengguna);
+    await akun.hapusPercobaan(db, kunci);
     pasangCookie(req, res, await akun.buatSesi(db, pengguna.id));
     res.json({ nama: pengguna.nama, peran: pengguna.peran });
   });

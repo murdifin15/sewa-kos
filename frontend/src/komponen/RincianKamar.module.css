@@ -80,6 +80,22 @@
   padding-left: 18px;
 }
 
+/* Menempel di bawah lembar supaya selalu terlihat tanpa menggulir. */
+.pesan {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  margin-top: 16px;
+  font-weight: 700;
+  color: var(--putih);
+  background: var(--tegel);
+  border-radius: 8px;
+  text-decoration: none;
+}
+
 .catatan {
   margin-top: 16px;
   padding-top: 12px;

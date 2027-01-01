@@ -18,12 +18,13 @@ export type Kos = {
   fasilitas: string[];
   aturan: string[];
   sekitar: { tempat: string; jarak: string }[];
+  pemesanan: { uangMuka: number; palingCepat: string; palingLambat: string };
 };
 
 export type Muatan<T> =
   | { keadaan: "memuat" }
   | { keadaan: "gagal"; ulangi: () => void }
-  | { keadaan: "siap"; data: T };
+  | { keadaan: "siap"; data: T; segarkan: () => void };
 
 export function useData<T>(alamat: string): Muatan<T> {
   const [hasil, setHasil] = useState<{ data: T } | { gagal: true } | null>(null);
@@ -32,6 +33,9 @@ export function useData<T>(alamat: string): Muatan<T> {
     setHasil(null);
     setPercobaan((n) => n + 1);
   }, []);
+
+  // Memuat ulang tanpa mengosongkan layar.
+  const segarkan = useCallback(() => setPercobaan((n) => n + 1), []);
 
   useEffect(() => {
     const batal = new AbortController();
@@ -49,7 +53,7 @@ export function useData<T>(alamat: string): Muatan<T> {
 
   if (!hasil) return { keadaan: "memuat" };
   if ("gagal" in hasil) return { keadaan: "gagal", ulangi };
-  return { keadaan: "siap", data: hasil.data };
+  return { keadaan: "siap", data: hasil.data, segarkan };
 }
 
 /** Mengirim isian ke backend. Pesan gagalnya sudah siap ditampilkan. */

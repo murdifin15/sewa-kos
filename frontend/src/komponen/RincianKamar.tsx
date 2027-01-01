@@ -44,11 +44,15 @@ export function RincianKamar({ kamar, nomor }: { kamar?: Kamar; nomor: string })
               <li key={f}>{f}</li>
             ))}
           </ul>
-          <p className={gaya.catatan}>
-            {kamar.status === "tersedia"
-              ? "Pemesanan belum dibuka. Fiturnya dikerjakan di tahap berikutnya."
-              : `Kamar ini sudah ${kamar.status === "terisi" ? "terisi" : "dipesan"}. Pilih kamar yang masih tersedia di denah.`}
-          </p>
+          {kamar.status === "tersedia" ? (
+            <Link className={gaya.pesan} to={`/pesan/${kamar.nomor}`}>
+              Pesan kamar
+            </Link>
+          ) : (
+            <p className={gaya.catatan}>
+              Kamar ini sudah {kamar.status === "terisi" ? "terisi" : "dipesan"}. Pilih kamar yang masih tersedia di denah.
+            </p>
+          )}
         </>
       ) : (
         <p className={gaya.catatan}>Tidak ada kamar bernomor {nomor}. Pilih kamar di denah.</p>

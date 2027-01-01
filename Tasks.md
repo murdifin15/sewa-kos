@@ -1,6 +1,6 @@
 # Tasks: Sewa Kos
 
-**Sekarang: tahap 1 sampai 5 selesai. Berikutnya tahap 6 (booking).**
+**Sekarang: tahap 1 sampai 6 selesai. Berikutnya tahap 7 (tagihan).**
 
 Tugas dicentang hanya bila sudah terbukti. Tiap tahap ditutup dengan penjelasan singkat apa yang dibuat dan kenapa.
 
@@ -30,10 +30,10 @@ Tugas dicentang hanya bila sudah terbukti. Tiap tahap ditutup dengan penjelasan 
 - [x] Server menolak peran yang salah, dibuktikan dengan uji
 
 ## Tahap 6. Booking
-- [ ] Pesan kamar dan uang muka (simulasi)
-- [ ] Pemilik menerima atau menolak
-- [ ] Kontrak digital dan akun penghuni
-- [ ] Dua pesanan untuk kamar yang sama: hanya satu berhasil (diuji)
+- [x] Pesan kamar dan uang muka (simulasi)
+- [x] Pemilik menerima atau menolak
+- [x] Kontrak digital dan akun penghuni
+- [x] Dua pesanan untuk kamar yang sama: hanya satu berhasil (diuji)
 
 ## Tahap 7. Tagihan dan pembayaran
 - [ ] Catat meteran dan hitung listrik

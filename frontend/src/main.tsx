@@ -7,6 +7,7 @@ import { Beranda } from "./halaman/Beranda.tsx";
 import { Masuk } from "./halaman/Masuk.tsx";
 import { Pemilik } from "./halaman/Pemilik.tsx";
 import { Penghuni } from "./halaman/Penghuni.tsx";
+import { Pesan } from "./halaman/Pesan.tsx";
 import { PenyediaSesi } from "./sesi.tsx";
 
 createRoot(document.getElementById("akar")!).render(
@@ -16,6 +17,7 @@ createRoot(document.getElementById("akar")!).render(
         <Routes>
           <Route path="/" element={<Beranda />} />
           <Route path="/kamar/:nomor" element={<Beranda />} />
+          <Route path="/pesan/:nomor" element={<Pesan />} />
           <Route path="/masuk" element={<Masuk />} />
           <Route path="/penghuni" element={<Penghuni />} />
           <Route path="/pemilik" element={<Pemilik />} />

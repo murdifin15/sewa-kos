@@ -4,6 +4,10 @@ import { PGLiteSocketServer } from "@electric-sql/pglite-socket";
 import { migrate } from "drizzle-orm/node-postgres/migrator";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { daftarKamar } from "../src/data/kamar.ts";
+import { kamarSaya, setujuiKontrak } from "../src/data/penghuni.ts";
+import { buatPesanan, daftarPesanan, gantiPin, terimaPesanan, tolakPesanan } from "../src/data/pesanan.ts";
+import { cariPengguna } from "../src/data/akun.ts";
+import * as skema from "../src/db/skema.ts";
 import { MIGRASI } from "../src/db/buka.ts";
 import { isiBilaKosong } from "../src/db/contoh.ts";
 import { bukaNeon } from "../src/db/neon.ts";
@@ -28,5 +32,31 @@ describe("database saat tayang", () => {
     expect(await isiBilaKosong(neon.db, "2027-01-10")).toBe(true);
     expect(await isiBilaKosong(neon.db, "2027-01-10")).toBe(false);
     expect(await daftarKamar(neon.db)).toHaveLength(12);
+  });
+
+  it("menjalankan booking dari pesan sampai kontrak", async () => {
+    const isi = { nomor: "03", tanggalMasuk: "2027-01-11", nama: "Sinta", telepon: "0800-0000-0000" };
+    expect(await buatPesanan(neon.db, isi)).toBe("dibuat");
+    expect(await buatPesanan(neon.db, isi)).toBe("sudah-diambil");
+
+    const id = (await daftarPesanan(neon.db)).find((p) => p.nomor === "03")!.id;
+    const akun = await terimaPesanan(neon.db, id);
+    expect(akun?.namaPengguna).toBe("kamar03");
+    expect((await gantiPin(neon.db, id))?.namaPengguna).toBe("kamar03");
+    expect(await tolakPesanan(neon.db, id)).toBe(false);
+
+    const pengguna = await cariPengguna(neon.db, "kamar03");
+    expect(await setujuiKontrak(neon.db, pengguna!.id)).toBe(true);
+    expect((await kamarSaya(neon.db, pengguna!.id))?.kontrakDisetujuiPada).toBeTruthy();
+  });
+
+  // Indeks unik adalah penjaga terakhir, jadi kodenya harus terbaca juga lewat driver ini.
+  it("menolak pesanan aktif kedua di tingkat database", async () => {
+    const [pertama] = await neon.db.select().from(skema.pesanan);
+    const ganda = { ...pertama!, id: undefined, status: "baru" as const };
+    await neon.db.insert(skema.pesanan).values({ ...ganda, kamarId: 12 });
+    await expect(neon.db.insert(skema.pesanan).values({ ...ganda, kamarId: 12 })).rejects.toMatchObject({
+      cause: { code: "23505" },
+    });
   });
 });

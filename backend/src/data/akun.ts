@@ -50,15 +50,13 @@ export async function periksaSandi(db: Db, namaPengguna: string, sandi: string):
   return baris && cocok ? { id: baris.id, nama: baris.nama, peran: baris.peran } : null;
 }
 
-const kunciPercobaan = (alamat: string, namaPengguna: string) => acak(`${alamat}|${namaPengguna}`);
-
 /** Mencatat dulu baru memeriksa, supaya percobaan serentak tetap terhitung. */
-export async function bolehMencoba(db: Db, alamat: string, namaPengguna: string): Promise<boolean> {
+export async function bolehMencoba(db: Db, kunci: string, batas = BATAS_PERCOBAAN): Promise<boolean> {
   const nanti = sql`now() + make_interval(mins => ${JEDA_MENIT})`;
   const habis = sql`${s.percobaanMasuk.sampai} < now()`;
   const [baris] = await db
     .insert(s.percobaanMasuk)
-    .values({ kunci: kunciPercobaan(alamat, namaPengguna), jumlah: 1, sampai: nanti })
+    .values({ kunci: acak(kunci), jumlah: 1, sampai: nanti })
     .onConflictDoUpdate({
       target: s.percobaanMasuk.kunci,
       set: {
@@ -67,9 +65,9 @@ export async function bolehMencoba(db: Db, alamat: string, namaPengguna: string)
       },
     })
     .returning({ jumlah: s.percobaanMasuk.jumlah });
-  return baris!.jumlah <= BATAS_PERCOBAAN;
+  return baris!.jumlah <= batas;
 }
 
-export async function hapusPercobaan(db: Db, alamat: string, namaPengguna: string): Promise<void> {
-  await db.delete(s.percobaanMasuk).where(eq(s.percobaanMasuk.kunci, kunciPercobaan(alamat, namaPengguna)));
+export async function hapusPercobaan(db: Db, kunci: string): Promise<void> {
+  await db.delete(s.percobaanMasuk).where(eq(s.percobaanMasuk.kunci, acak(kunci)));
 }
