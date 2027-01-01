@@ -7,6 +7,7 @@ import { daftarKamar } from "../src/data/kamar.ts";
 import { kamarSaya, setujuiKontrak } from "../src/data/penghuni.ts";
 import { buatPesanan, daftarPesanan, gantiPin, terimaPesanan, tolakPesanan } from "../src/data/pesanan.ts";
 import { cariPengguna } from "../src/data/akun.ts";
+import { tugasHarian } from "../src/data/tugas.ts";
 import { buatKeluhan, daftarKeluhan, keluhanSaya, ubahKeluhan } from "../src/data/keluhan.ts";
 import { bayarTagihan, catatMeteran, perbaruiTagihan, tagihanSaya } from "../src/data/tagihan.ts";
 import * as skema from "../src/db/skema.ts";
@@ -68,6 +69,13 @@ describe("database saat tayang", () => {
     const [laporan] = await daftarKeluhan(neon.db);
     expect(await ubahKeluhan(neon.db, laporan!.id, { status: "dikerjakan", teknisi: "Pak Harun" })).toBe(true);
     expect(await keluhanSaya(neon.db, id)).toMatchObject([{ jenis: "ac", status: "dikerjakan" }]);
+  });
+
+  it("mengembalikan data contoh", async () => {
+    await tugasHarian(neon.db, "2027-01-20");
+    expect(await daftarKamar(neon.db)).toHaveLength(12);
+    expect(await cariPengguna(neon.db, "kamar03")).toBeFalsy();
+    expect(await daftarKeluhan(neon.db)).toHaveLength(2);
   });
 
   // Indeks unik adalah penjaga terakhir, jadi kodenya harus terbaca juga lewat driver ini.

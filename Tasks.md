@@ -1,6 +1,6 @@
 # Tasks: Sewa Kos
 
-**Sekarang: tahap 1 sampai 9 selesai. Berikutnya tahap 10 (tugas harian).**
+**Sekarang: tahap 1 sampai 9 selesai. Tahap 10 sudah jadi di laptop, menunggu `CRON_SECRET` diisi dan ditayangkan.**
 
 Tugas dicentang hanya bila sudah terbukti. Tiap tahap ditutup dengan penjelasan singkat apa yang dibuat dan kenapa.
 
@@ -50,7 +50,7 @@ Tugas dicentang hanya bila sudah terbukti. Tiap tahap ditutup dengan penjelasan 
 
 ## Tahap 10. Tugas harian
 - [ ] Sekali sehari: terbitkan tagihan dan pengingat, kembalikan data contoh
-- [ ] Data contoh yang dikembalikan selalu memuat satu tagihan terlambat dan satu yang hampir jatuh tempo
+- [x] Data contoh yang dikembalikan selalu memuat satu tagihan terlambat dan satu yang hampir jatuh tempo
 - [ ] Alamat tugas harian hanya bisa dipanggil Vercel
 
 ## Tahap 11. Uji dan rilis (masing-masing menunggu izinmu)

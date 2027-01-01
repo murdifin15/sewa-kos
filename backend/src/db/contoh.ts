@@ -3,7 +3,7 @@ import { randomBytes } from "node:crypto";
 import { UANG_MUKA } from "../aturan/booking.ts";
 import { acakSandi } from "../aturan/sandi.ts";
 import { hitungTagihan } from "../aturan/tagihan.ts";
-import { awalBulan, jatuhTempo } from "../aturan/tanggal.ts";
+import { awalBulan, jatuhTempo, tambahHari } from "../aturan/tanggal.ts";
 import type { Db } from "./jenis.ts";
 import * as s from "./skema.ts";
 
@@ -26,16 +26,26 @@ const TIPE = [
 
 const NYAMAN = new Set(["04", "05", "06", "10", "11", "12"]);
 
-// Penghuni contoh: kamar, nama, tanggal masuk (hari dalam bulan), kWh bulan ini, sudah lunas.
+// Penghuni contoh: jatuh tempo dihitung dari hari ini (`geser` hari), kWh bulan itu, sudah lunas.
+// Dengan begitu selalu ada yang terlambat (Bayu) dan yang hampir jatuh tempo (Dimas, akun "Coba").
 const PENGHUNI = [
-  { nomor: "01", nama: "Rani", hari: 3, kwh: 38, lunas: true },
-  { nomor: "02", nama: "Dimas", hari: 8, kwh: 45, lunas: false },
-  { nomor: "04", nama: "Sekar", hari: 5, kwh: 62, lunas: true },
-  { nomor: "05", nama: "Bayu", hari: 20, kwh: 57, lunas: false },
-  { nomor: "07", nama: "Nadia", hari: 12, kwh: 33, lunas: true },
-  { nomor: "08", nama: "Fajar", hari: 25, kwh: 41, lunas: false },
-  { nomor: "10", nama: "Wulan", hari: 15, kwh: 70, lunas: true },
+  { nomor: "01", nama: "Rani", geser: -12, kwh: 38, lunas: true },
+  { nomor: "02", nama: "Dimas", geser: 2, kwh: 45, lunas: false },
+  { nomor: "04", nama: "Sekar", geser: -8, kwh: 62, lunas: true },
+  { nomor: "05", nama: "Bayu", geser: -3, kwh: 57, lunas: false },
+  { nomor: "07", nama: "Nadia", geser: -1, kwh: 33, lunas: true },
+  { nomor: "08", nama: "Fajar", geser: 6, kwh: 41, lunas: false },
+  { nomor: "10", nama: "Wulan", geser: 4, kwh: 70, lunas: true },
 ];
+
+/** Jatuh tempo contoh. Selalu tanggal 1 sampai 28, karena 29 sampai 31 tidak dipakai. */
+export function tempoContoh(hariIni: string, geser: number): string {
+  const sasaran = tambahHari(hariIni, geser);
+  if (Number(sasaran.slice(8)) <= 28) return sasaran;
+  const ke28 = `${sasaran.slice(0, 8)}28`;
+  // Yang belum jatuh tempo tidak boleh mundur sampai lewat.
+  return geser < 0 || ke28 >= hariIni ? ke28 : awalBulan(sasaran, 1);
+}
 
 export async function isiContoh(db: Db, hariIni: string): Promise<void> {
   const tipe = await db.insert(s.tipeKamar).values(TIPE).returning();
@@ -62,12 +72,13 @@ export async function isiContoh(db: Db, hariIni: string): Promise<void> {
   };
   await akun("pemilik", "Ibu Kenari", "pemilik");
 
-  const periode = awalBulan(hariIni);
   for (const p of PENGHUNI) {
     const kamar = perNomor.get(p.nomor)!;
     const harga = TIPE.find((t) => idTipe.get(t.kode) === kamar.tipeId)!.harga;
     const penghuni = await akun(`kamar${p.nomor}`, p.nama, "penghuni");
-    const tanggalMasuk = `${awalBulan(hariIni, -3).slice(0, 8)}${String(p.hari).padStart(2, "0")}`;
+    const tempo = tempoContoh(hariIni, p.geser);
+    const periode = awalBulan(tempo);
+    const tanggalMasuk = `${awalBulan(periode, -3).slice(0, 8)}${tempo.slice(8)}`;
     const [hunian] = await db
       .insert(s.hunian)
       .values({
@@ -81,16 +92,15 @@ export async function isiContoh(db: Db, hariIni: string): Promise<void> {
 
     const meterLalu = 1000 + Number(p.nomor) * 100;
     await db.insert(s.meteran).values([
-      { kamarId: kamar.id, bulan: awalBulan(hariIni, -1), angka: meterLalu },
+      { kamarId: kamar.id, bulan: awalBulan(periode, -1), angka: meterLalu },
       { kamarId: kamar.id, bulan: periode, angka: meterLalu + p.kwh },
     ]);
 
-    const tempo = jatuhTempo(periode, tanggalMasuk);
     await db.insert(s.tagihan).values({
       hunianId: hunian!.id,
       periode,
       ...hitungTagihan({ sewa: harga, kwh: p.kwh, uangMuka: 0 }),
-      jatuhTempo: tempo,
+      jatuhTempo: jatuhTempo(periode, tanggalMasuk),
       status: p.lunas ? "lunas" : "belum",
       // Yang dibayar sebelum jatuh tempo tidak boleh tercatat di masa depan.
       dibayarPada: p.lunas ? new Date(`${tempo < hariIni ? tempo : hariIni}T09:00:00+07:00`) : null,

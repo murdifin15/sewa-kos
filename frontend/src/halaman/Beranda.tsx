@@ -59,7 +59,7 @@ function Isi({ kos, kamar, nomor }: { kos: Kos; kamar: Kamar[]; nomor?: string }
       <header className={gaya.kepala}>
         <MenuAkun />
         <h1>{kos.nama}</h1>
-        <p className={gaya.contoh}>Contoh kos untuk portofolio. Semua datanya karangan.</p>
+        <p className={gaya.contoh}>Contoh kos untuk portofolio. Datanya karangan dan kembali ke awal tiap malam.</p>
         <p className={gaya.ringkas}>
           {kos.jenis}, {kosong} dari {kamar.length} kamar tersedia. Mulai <strong>{rupiah(kos.hargaMulai)}</strong> sebulan.
         </p>

@@ -113,6 +113,8 @@ Uang disimpan sebagai bilangan bulat rupiah. Tanggal dihitung menurut waktu Jaka
 - Semua masukan diperiksa dan dibatasi panjangnya. Percobaan masuk dibatasi.
 - Tidak ada pendaftaran dengan email, dan tidak ada unggah file.
 - Karena pengunjung bisa mencoba sebagai pemilik, **data contoh dikembalikan ke awal setiap hari**.
+- Pengembalian dijalankan Vercel Cron sekitar pukul 00.00 WIB (di paket gratis, kapan saja dalam jam itu). Alamatnya hanya menerima permintaan yang membawa `CRON_SECRET`.
+- Jatuh tempo data contoh dihitung dari hari pengembalian, supaya selalu ada satu tagihan terlambat dan satu yang hampir jatuh tempo.
 - Di tiap halaman ada tulisan bahwa ini contoh, dan di tiap isian ada peringatan untuk tidak memasukkan data asli.
 
 ## 8. Di luar lingkup
@@ -170,7 +172,7 @@ Susunan Express dan frontend dalam satu proyek Vercel dibuktikan paling awal (Ta
 ## 11. Yang perlu kamu lakukan sendiri
 
 - Membuat akun Neon dan menyambungkannya ke Vercel.
-- Mengisi kunci rahasia, bila ada. Saya tidak mengetik kunci atau sandi untukmu.
+- Mengisi kunci rahasia (`CRON_SECRET`, di pengaturan Vercel). Saya tidak mengetik kunci atau sandi untukmu.
 - Memberi izin sebelum repo dibuat, dan sebelum commit atau push.
 
 ## 12. Dianggap selesai bila

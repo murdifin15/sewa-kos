@@ -6,6 +6,7 @@
   "outputDirectory": "frontend/dist",
   "regions": ["sin1"],
   "trailingSlash": false,
+  "crons": [{ "path": "/api/tugas-harian", "schedule": "0 17 * * *" }],
   "rewrites": [
     { "source": "/api/(.*)", "destination": "/api" },
     { "source": "/((?!(?:api|assets)(?:/|$))[^.]*)", "destination": "/index.html" }

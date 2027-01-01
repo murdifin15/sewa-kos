@@ -8,7 +8,7 @@ let database: Awaited<ReturnType<typeof bukaDb>>;
 
 beforeAll(async () => {
   database = await bukaDb();
-  await isiContoh(database.db, "2027-01-01");
+  await isiContoh(database.db, "2027-01-15");
 }, 60_000);
 afterAll(() => database.tutup());
 
@@ -19,30 +19,30 @@ const pada = async (hari: string) => {
 
 describe("pantauan pemilik", () => {
   it("menunjukkan status tiap kamar", async () => {
-    const { kamar, terisi } = await pada("2027-01-01");
+    const { kamar, terisi } = await pada("2027-01-15");
     const keadaan = Object.fromEntries(kamar.map((k) => [k.nomor, k.keadaan]));
     expect(terisi).toBe(7);
-    expect(keadaan).toMatchObject({ "01": "lunas", "02": "belum", "03": "kosong", "05": "belum", "09": "dipesan" });
+    expect(keadaan).toMatchObject({ "01": "lunas", "02": "belum", "03": "kosong", "05": "terlambat", "09": "dipesan" });
     expect(kamar.find((k) => k.nomor === "05")).toMatchObject({ nama: "Bayu", keluhan: 1, keluhanBaru: true });
     expect(kamar.find((k) => k.nomor === "02")).toMatchObject({ keluhan: 1, keluhanBaru: false });
     expect(kamar.find((k) => k.nomor === "09")).toMatchObject({ nama: "Laras", tagihan: null });
   });
 
   it("menghitung pemasukan bulan ini saja", async () => {
-    expect((await pada("2027-01-01")).pemasukan).toEqual({ tagihan: 4_104_500, uangMuka: 300_000 });
+    expect((await pada("2027-01-15")).pemasukan).toEqual({ tagihan: 4_104_500, uangMuka: 300_000 });
     expect((await pantauan(database.db, "2026-12-15")).pemasukan).toEqual({ tagihan: 0, uangMuka: 0 });
   });
 
   it("mendaftar yang perlu ditindak sesuai tanggalnya", async () => {
-    const awal = (await pada("2027-01-01")).perlu;
+    const awal = (await pada("2027-01-15")).perlu;
     expect(awal.pesanan).toEqual([{ nomor: "09", nama: "Laras" }]);
     expect(awal.keluhan).toEqual([{ nomor: "05", jenis: "ac" }]);
-    expect(awal.terlambat).toEqual([]);
+    expect(awal.terlambat).toMatchObject([{ nomor: "05", total: 1_285_500 }]);
     expect(awal.meteran).toEqual([]);
 
     // Sehari setelah jatuh tempo Dimas.
-    const telat = await pada("2027-01-09");
-    expect(telat.perlu.terlambat).toMatchObject([{ nomor: "02", total: 767_500 }]);
+    const telat = await pada("2027-01-18");
+    expect(telat.perlu.terlambat.map((t) => t.nomor).sort()).toEqual(["02", "05"]);
     expect(telat.kamar.find((k) => k.nomor === "02")!.keadaan).toBe("terlambat");
 
     // Tagihan Februari kamar 01 sudah waktunya, tetapi meterannya belum ada.

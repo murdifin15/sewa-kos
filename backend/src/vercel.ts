@@ -10,4 +10,4 @@ const { db, kolam } = bukaNeon(alamat);
 // Menutup sambungan yang menganggur sebelum fungsi dijeda.
 attachDatabasePool(kolam);
 
-export default buatApp(db);
+export default buatApp(db, process.env.CRON_SECRET);

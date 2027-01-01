@@ -11,7 +11,7 @@ export function Halaman({ children, lebar }: { children: ReactNode; lebar?: bool
         <Link to="/" className={gaya.namaKos}>Kos Pondok Kenari</Link>
         <MenuAkun />
       </header>
-      <p className={gaya.contoh}>Contoh kos untuk portofolio. Semua datanya karangan.</p>
+      <p className={gaya.contoh}>Contoh kos untuk portofolio. Datanya karangan dan kembali ke awal tiap malam.</p>
       <main className={lebar ? gaya.isiLebar : gaya.isi}>{children}</main>
     </div>
   );

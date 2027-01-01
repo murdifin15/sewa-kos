@@ -9,10 +9,11 @@ import { ruteAkun } from "./rute/akun.ts";
 import { rutePemilik } from "./rute/pemilik.ts";
 import { rutePenghuni } from "./rute/penghuni.ts";
 import { rutePesanan } from "./rute/pesanan.ts";
+import { ruteTugas } from "./rute/tugas.ts";
 
 const nomorKamar = z.string().regex(/^\d{2}$/);
 
-export function buatApp(db: Db) {
+export function buatApp(db: Db, kunciTugas?: string) {
   const app = express();
   app.disable("x-powered-by");
   app.set("trust proxy", 1); // di Vercel, alamat pengunjung dan HTTPS diteruskan lewat perantara
@@ -56,12 +57,13 @@ export function buatApp(db: Db) {
   });
 
   // Jawaban yang bergantung pada siapa yang masuk tidak boleh disimpan di tengah jalan.
-  app.use(["/api/saya", "/api/masuk", "/api/coba", "/api/keluar", "/api/pesanan", "/api/penghuni", "/api/pemilik"], (_req, res, next) => {
+  app.use(["/api/saya", "/api/masuk", "/api/coba", "/api/keluar", "/api/pesanan", "/api/penghuni", "/api/pemilik", "/api/tugas-harian"], (_req, res, next) => {
     res.set("Cache-Control", "no-store");
     next();
   });
   app.use("/api", ruteAkun(db));
   app.use("/api", rutePesanan(db));
+  app.use("/api", ruteTugas(db, kunciTugas));
   app.use("/api/penghuni", rutePenghuni(db));
   app.use("/api/pemilik", rutePemilik(db));
 

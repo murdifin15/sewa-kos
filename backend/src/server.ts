@@ -12,4 +12,4 @@ if (await isiBilaKosong(db, hariIniJakarta())) {
   console.log("Data contoh sudah diisi.");
 }
 
-buatApp(db).listen(PORT, "127.0.0.1", () => console.log(`Backend di http://127.0.0.1:${PORT}`));
+buatApp(db, process.env.CRON_SECRET).listen(PORT, "127.0.0.1", () => console.log(`Backend di http://127.0.0.1:${PORT}`));

@@ -52,43 +52,49 @@ describe("tagihan di database", () => {
 
   beforeAll(async () => {
     database = await bukaDb();
-    await isiContoh(database.db, "2027-01-01");
+    await isiContoh(database.db, "2027-01-15");
   }, 60_000);
   afterAll(() => database.tutup());
 
   it("tidak membuat tagihan mundur, dan aman diulang", async () => {
-    await perbaruiTagihan(database.db, "2027-01-01");
-    await perbaruiTagihan(database.db, "2027-01-01");
+    await perbaruiTagihan(database.db, "2027-01-15");
+    await perbaruiTagihan(database.db, "2027-01-15");
     expect(await database.db.select().from(s.tagihan)).toHaveLength(7);
-    expect(await database.db.select().from(s.pengingat)).toHaveLength(0);
+    // Bayu yang sudah terlambat, dan Dimas yang jatuh tempo dua hari lagi.
+    expect(await database.db.select().from(s.pengingat)).toHaveLength(2);
   });
 
   it("membuat pengingat H-3 sekali saja, hanya untuk yang belum lunas", async () => {
-    await perbaruiTagihan(database.db, "2027-01-05"); // tagihan Dimas jatuh tempo 8 Januari
-    await perbaruiTagihan(database.db, "2027-01-06");
+    const jumlah = async () => (await database.db.select().from(s.pengingat)).length;
+    await perbaruiTagihan(database.db, "2027-01-17"); // tagihan Fajar jatuh tempo 21 Januari
+    expect(await jumlah()).toBe(2);
+    await perbaruiTagihan(database.db, "2027-01-18");
+    await perbaruiTagihan(database.db, "2027-01-19");
     const semua = await database.db.select().from(s.pengingat);
-    expect(semua).toHaveLength(1);
-    expect(semua[0]!.pesan).toContain("Halo Dimas, tagihan kamar 02 untuk Januari 2027 sebesar Rp767.500");
+    expect(semua).toHaveLength(3);
+    expect(semua.map((p) => p.pesan).join(" ")).toContain(
+      "Halo Fajar, tagihan kamar 08 untuk Januari 2027 sebesar Rp761.500",
+    );
   });
 
   it("menunggu meteran, lalu terbit setelah dicatat", async () => {
     const dimas = await idPengguna("kamar02");
-    const sebelum = await tagihanSaya(database.db, dimas, "2027-02-02");
-    expect(sebelum.menunggu).toMatchObject({ periode: "2027-02-01", terbit: "2027-02-01", menungguMeteran: true });
+    const sebelum = await tagihanSaya(database.db, dimas, "2027-02-11");
+    expect(sebelum.menunggu).toMatchObject({ periode: "2027-02-01", terbit: "2027-02-10", menungguMeteran: true });
 
     const catat = (angka: number) =>
-      catatMeteran(database.db, { nomor: "02", periode: "2027-02-01", angka }, "2027-02-02");
+      catatMeteran(database.db, { nomor: "02", periode: "2027-02-01", angka }, "2027-02-11");
     expect(await catat(1000)).toBe("lebih-kecil");
     expect(await catat(9999)).toBe("terlalu-besar");
     expect(await catat(1285)).toBe("dicatat"); // sebelumnya 1245
     expect(await catat(1285)).toBe("berubah");
 
     // Sebelum waktunya terbit, angkanya tersimpan dan terlihat oleh pemilik.
-    await catatMeteran(database.db, { nomor: "05", periode: "2027-02-01", angka: 1600 }, "2027-02-02");
-    const { meteran } = await tagihanPemilik(database.db, "2027-02-02");
-    expect(meteran.find((m) => m.nomor === "05")).toMatchObject({ periode: "2027-02-01", angka: 1600 });
+    await catatMeteran(database.db, { nomor: "08", periode: "2027-02-01", angka: 1900 }, "2027-02-11");
+    const { meteran } = await tagihanPemilik(database.db, "2027-02-11");
+    expect(meteran.find((m) => m.nomor === "08")).toMatchObject({ periode: "2027-02-01", angka: 1900 });
 
-    const sesudah = await tagihanSaya(database.db, dimas, "2027-02-02");
+    const sesudah = await tagihanSaya(database.db, dimas, "2027-02-11");
     expect(sesudah.tagihan[0]).toMatchObject({ periode: "2027-02-01", kwh: 40, total: 760_000, status: "belum" });
     // Yang Januari belum dibayar, jadi sudah terlambat.
     expect(sesudah.tagihan[1]).toMatchObject({ periode: "2027-01-01", status: "terlambat" });
@@ -97,7 +103,7 @@ describe("tagihan di database", () => {
   it("hanya bisa membayar tagihan sendiri, dan hanya sekali", async () => {
     const dimas = await idPengguna("kamar02");
     const bayu = await idPengguna("kamar05");
-    const id = (await tagihanSaya(database.db, dimas, "2027-02-02")).tagihan[0]!.id;
+    const id = (await tagihanSaya(database.db, dimas, "2027-02-11")).tagihan[0]!.id;
 
     expect(await bayarTagihan(database.db, bayu, id, "qris")).toBe(false);
     expect(await bayarTagihan(database.db, dimas, id, "qris")).toBe(true);
