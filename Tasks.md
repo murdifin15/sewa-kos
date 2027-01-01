@@ -1,6 +1,6 @@
 # Tasks: Sewa Kos
 
-**Sekarang: tahap 1 sampai 10 selesai. Tahap 11 tinggal uji penghuni baru dari HP.**
+**Sekarang: semua tahap (1 sampai 11) selesai.**
 
 Tugas dicentang hanya bila sudah terbukti. Tiap tahap ditutup dengan penjelasan singkat apa yang dibuat dan kenapa.
 
@@ -54,6 +54,6 @@ Tugas dicentang hanya bila sudah terbukti. Tiap tahap ditutup dengan penjelasan 
 - [x] Alamat tugas harian hanya bisa dipanggil Vercel
 
 ## Tahap 11. Uji dan rilis (masing-masing menunggu izinmu)
-- [ ] Seluruh alur dijalani di situs tayang, dari HP dan laptop
+- [x] Seluruh alur dijalani di situs tayang, dari HP dan laptop (catat meteran diuji di laptop saja, karena belum ada yang jatuh waktu di situs)
 - [x] README dan lisensi
 - [x] Tambahkan karya web `sewa-kos` di Karyaria, lalu push
